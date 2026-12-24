@@ -13,22 +13,22 @@ export function Helpline() {
               {site.hours.weekdays ? ` Lines are open ${site.hours.weekdays}.` : ""}
             </p>
             {site.hours.responsePromise ? (
-              <p className="mt-4 text-[0.9375rem] text-muted">{site.hours.responsePromise}</p>
+              <p className="mt-4 text-[1rem] text-muted">{site.hours.responsePromise}</p>
             ) : null}
           </div>
 
           <ul className="grid gap-px overflow-hidden bg-rule sm:grid-cols-2 sm:hairfill-2">
             {site.phones.map((p) => (
               <li key={p.tel} className="bg-white p-5">
-                <p className="text-[0.9375rem] font-semibold text-ink">{p.label}</p>
-                <p className="mt-1 text-sm leading-snug text-muted">{p.note}</p>
+                <p className="text-[1rem] font-semibold text-ink">{p.label}</p>
+                <p className="mt-1 text-[0.9375rem] leading-snug text-muted">{p.note}</p>
                 <a
                   href={`tel:${p.tel}`}
                   className="mt-4 block font-display text-xl font-semibold text-ink hover:underline"
                 >
                   {p.display}
                 </a>
-                <div className="mt-3 flex gap-3 text-sm">
+                <div className="mt-3 flex gap-3 text-[0.9375rem]">
                   <a
                     href={`tel:${p.tel}`}
                     className="bg-ink px-3 py-1.5 text-white hover:bg-graphite"

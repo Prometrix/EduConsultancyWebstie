@@ -35,7 +35,7 @@ export function CollegeCard({ college }: { college: College }) {
               {college.name}
             </Link>
           </h3>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 text-[0.9375rem] text-muted">
             {college.locality}, {college.city}
           </p>
         </div>
@@ -57,9 +57,9 @@ export function CollegeCard({ college }: { college: College }) {
         ) : null}
       </ul>
 
-      <p className="mt-4 flex-1 text-[0.9375rem] leading-relaxed text-muted">{college.summary}</p>
+      <p className="mt-4 flex-1 text-[1rem] leading-relaxed text-muted">{college.summary}</p>
 
-      <dl className="mt-5 border-t border-rule pt-4 text-sm">
+      <dl className="mt-5 border-t border-rule pt-4 text-[0.9375rem]">
         <div className="flex gap-2">
           <dt className="text-muted">Streams</dt>
           <dd className="text-ink">{college.streams.map(streamLabel).join(", ")}</dd>
@@ -72,7 +72,7 @@ export function CollegeCard({ college }: { college: College }) {
 
       <Link
         href={`/colleges/${college.slug}`}
-        className="mt-5 text-[0.9375rem] font-medium text-ink underline decoration-rule decoration-2 hover:decoration-ink"
+        className="mt-5 text-[1rem] font-medium text-ink underline decoration-rule decoration-2 hover:decoration-ink"
       >
         How admission works here
       </Link>
@@ -90,7 +90,7 @@ export function LogoWall({ items }: { items: { name: string; href: string }[] })
             className="flex h-full items-center gap-3 bg-white p-4 hover:bg-shell"
           >
             <Monogram name={item.name} />
-            <span className="text-[0.9375rem] leading-snug font-medium text-ink">{item.name}</span>
+            <span className="text-[1rem] leading-snug font-medium text-ink">{item.name}</span>
           </Link>
         </li>
       ))}

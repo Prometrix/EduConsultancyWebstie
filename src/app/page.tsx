@@ -31,7 +31,7 @@ export default function HomePage() {
           }
         />
         <LogoWall items={colleges.map((c) => ({ name: c.name, href: `/colleges/${c.slug}` }))} />
-        <p className="measure mt-8 border-l-2 border-rule pl-4 text-[0.9375rem] leading-relaxed text-muted">
+        <p className="measure mt-8 border-l-2 border-rule pl-4 text-[1rem] leading-relaxed text-muted">
           This list represents institutions within our admission guidance network. It does not
           confirm that every institution has a formal authorised partnership or direct admission
           arrangement with {site.name}.
@@ -55,7 +55,7 @@ export default function HomePage() {
               <p className="measure mt-2.5 text-[1.0625rem] leading-relaxed text-body">
                 {s.promise}
               </p>
-              <ul className="mt-4 grid gap-1.5 text-[0.9375rem] text-muted">
+              <ul className="mt-4 grid gap-1.5 text-[1rem] text-muted">
                 {s.included.slice(0, 3).map((inc) => (
                   <li key={inc} className="flex gap-2">
                     <span aria-hidden className="text-ink">
@@ -83,11 +83,11 @@ export default function HomePage() {
                 {String(step.step).padStart(2, "0")}
               </span>
               <h3 className="mt-4 text-[1.0625rem] leading-snug">{step.title}</h3>
-              <p className="mt-1 text-sm text-muted">{step.duration}</p>
-              <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-body">
+              <p className="mt-1 text-[0.9375rem] text-muted">{step.duration}</p>
+              <p className="mt-3 flex-1 text-[1rem] leading-relaxed text-body">
                 {step.detail}
               </p>
-              <p className="mt-4 border-t border-rule pt-3 text-sm text-muted">
+              <p className="mt-4 border-t border-rule pt-3 text-[0.9375rem] text-muted">
                 You get: {step.deliverable}
               </p>
             </li>
@@ -104,7 +104,7 @@ export default function HomePage() {
               action={
                 <Link
                   href="/colleges"
-                  className="text-[0.9375rem] font-medium text-ink underline decoration-rule decoration-2 hover:decoration-ink"
+                  className="text-[1rem] font-medium text-ink underline decoration-rule decoration-2 hover:decoration-ink"
                 >
                   See all
                 </Link>
@@ -129,7 +129,7 @@ export default function HomePage() {
               {partnerPropositions.map((p) => (
                 <li key={p.title} className="py-3.5">
                   <p className="text-[1.0625rem] font-medium text-ink">{p.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted">{p.detail}</p>
+                  <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted">{p.detail}</p>
                 </li>
               ))}
             </ul>
@@ -153,7 +153,7 @@ export default function HomePage() {
               Send the details once and a counsellor calls you back with a shortlist, the admission
               routes open to you, and what each one costs. No fee to ask.
             </p>
-            <ul className="mt-8 grid gap-3 text-[0.9375rem]">
+            <ul className="mt-8 grid gap-3 text-[1rem]">
               {[
                 "The first counselling session is free",
                 "Fee and eligibility details confirmed with the institution, not guessed",
@@ -185,8 +185,8 @@ export default function HomePage() {
                 <blockquote className="font-display text-xl leading-snug text-ink">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
-                <p className="mt-4 text-[0.9375rem] font-medium text-ink">{t.name}</p>
-                <p className="text-sm text-muted">{t.context}</p>
+                <p className="mt-4 text-[1rem] font-medium text-ink">{t.name}</p>
+                <p className="text-[0.9375rem] text-muted">{t.context}</p>
               </li>
             ))}
           </ul>
@@ -221,13 +221,13 @@ export default function HomePage() {
         <ul className="grid gap-px overflow-hidden bg-rule md:grid-cols-3 md:hairfill-3">
           {guides.slice(0, 3).map((g) => (
             <li key={g.slug} className="bg-white p-6">
-              <p className="text-sm text-muted">{g.readingMinutes} min read</p>
+              <p className="text-[0.9375rem] text-muted">{g.readingMinutes} min read</p>
               <h3 className="mt-2 text-xl leading-snug">
                 <Link href={`/guides/${g.slug}`} className="hover:underline">
                   {g.title}
                 </Link>
               </h3>
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{g.excerpt}</p>
+              <p className="mt-3 text-[1rem] leading-relaxed text-muted">{g.excerpt}</p>
             </li>
           ))}
         </ul>
@@ -243,7 +243,7 @@ export default function HomePage() {
             </p>
             <Link
               href="/faq"
-              className="mt-5 inline-block text-[0.9375rem] font-medium text-ink underline decoration-rule decoration-2 hover:decoration-ink"
+              className="mt-5 inline-block text-[1rem] font-medium text-ink underline decoration-rule decoration-2 hover:decoration-ink"
             >
               All questions
             </Link>
@@ -257,7 +257,7 @@ export default function HomePage() {
       {/* Service area ---------------------------------------------------- */}
       <section className="border-t border-rule bg-white">
         <Container className="py-10">
-          <p className="text-sm text-muted">
+          <p className="text-[0.9375rem] text-muted">
             {site.legalEntity} &mdash; domestic admission guidance for colleges and universities
             across India, from our offices in {site.cities.join(" and ")}.
           </p>

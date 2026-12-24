@@ -48,7 +48,7 @@ export default function CalendarPage() {
                     </li>
                   ))}
                 </ul>
-                <p className="measure mt-5 bg-white p-4 text-[0.9375rem] leading-relaxed text-body">
+                <p className="measure mt-5 bg-white p-4 text-[1rem] leading-relaxed text-body">
                   <span className="font-medium text-ink">If you are here now:</span>{" "}
                   {p.studentAction}
                 </p>
@@ -57,7 +57,7 @@ export default function CalendarPage() {
           ))}
         </ol>
 
-        <p className="measure mt-10 border-l-2 border-rule pl-4 text-[0.9375rem] leading-relaxed text-muted">
+        <p className="measure mt-10 border-l-2 border-rule pl-4 text-[1rem] leading-relaxed text-muted">
           This is {site.name}&apos;s operating calendar for the {site.admissionSession} admission
           year. It is not an official university or authority admission schedule. Exact dates are
           announced by each conducting body and each institution, and they move.
@@ -84,7 +84,7 @@ export default function CalendarPage() {
               <li key={e.slug} className="bg-white px-5 py-4">
                 <Link href={`/exams#${e.slug}`} className="hover:underline">
                   <p className="text-[1.0625rem] font-medium text-ink">{e.name}</p>
-                  <p className="mt-0.5 text-sm text-muted">{e.conductingBody}</p>
+                  <p className="mt-0.5 text-[0.9375rem] text-muted">{e.conductingBody}</p>
                 </Link>
               </li>
             ))}

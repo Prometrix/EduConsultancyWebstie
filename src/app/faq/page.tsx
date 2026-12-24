@@ -27,7 +27,7 @@ export default function FaqPage() {
                 <li key={c.id}>
                   <a
                     href={`#${c.id}`}
-                    className="block px-3 py-2 text-[0.9375rem] text-body hover:bg-white hover:text-ink"
+                    className="block px-3 py-2 text-[1rem] text-body hover:bg-white hover:text-ink"
                   >
                     {c.label}
                   </a>

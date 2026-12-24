@@ -33,7 +33,7 @@ export function SiteHeader() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       {/* Utility bar: the one place the session year and the phone number always live */}
-      <div className="hidden bg-ink text-white/70 md:block">
+      <div className="hidden bg-ink text-white/85 md:block">
         <div className="micro mx-auto flex max-w-[76rem] items-center justify-between px-8 py-2.5">
           <p>
             Admissions {site.admissionSession} are open. Counselling by appointment
@@ -95,7 +95,7 @@ export function SiteHeader() {
                             <li key={child.href}>
                               <Link
                                 href={child.href}
-                                className="block px-4 py-2 text-[0.9375rem] text-body hover:bg-ink hover:text-white"
+                                className="block px-4 py-2 text-[1rem] text-body hover:bg-ink hover:text-white"
                               >
                                 {child.label}
                               </Link>

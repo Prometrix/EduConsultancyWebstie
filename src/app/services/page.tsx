@@ -32,11 +32,11 @@ export default function ServicesPage() {
                 </ButtonLink>
               </div>
               <div className="border border-rule bg-white p-6 md:p-7">
-                <p className="measure text-[0.9375rem] leading-relaxed text-muted">
+                <p className="measure text-[1rem] leading-relaxed text-muted">
                   {s.description}
                 </p>
-                <h3 className="mt-6 text-[0.9375rem] font-semibold text-ink">What is included</h3>
-                <ul className="mt-3 grid gap-2 text-[0.9375rem]">
+                <h3 className="mt-6 text-[1rem] font-semibold text-ink">What is included</h3>
+                <ul className="mt-3 grid gap-2 text-[1rem]">
                   {s.included.map((inc) => (
                     <li key={inc} className="flex gap-2.5 border-b border-rule pb-2">
                       <span aria-hidden className="text-signal">
@@ -46,7 +46,7 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-5 text-[0.9375rem] text-muted">
+                <p className="mt-5 text-[1rem] text-muted">
                   <span className="font-medium text-ink">Price:</span> {s.pricing}
                 </p>
               </div>
@@ -73,11 +73,11 @@ export default function ServicesPage() {
               </span>
               <div>
                 <h3 className="text-xl">{step.title}</h3>
-                <p className="mt-1 text-sm text-muted">{step.duration}</p>
+                <p className="mt-1 text-[0.9375rem] text-muted">{step.duration}</p>
               </div>
               <div>
                 <p className="text-[1.0625rem] leading-relaxed text-body">{step.detail}</p>
-                <p className="mt-2 text-[0.9375rem] text-muted">You get: {step.deliverable}</p>
+                <p className="mt-2 text-[1rem] text-muted">You get: {step.deliverable}</p>
               </div>
             </li>
           ))}

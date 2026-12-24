@@ -78,13 +78,13 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
             {college.courses.length > 0 ? (
               <ul className="mt-5 grid gap-px overflow-hidden bg-rule sm:grid-cols-2 sm:hairfill-2">
                 {college.courses.map((c) => (
-                  <li key={c} className="bg-white px-5 py-4 text-[0.9375rem] text-ink">
+                  <li key={c} className="bg-white px-5 py-4 text-[1rem] text-ink">
                     {c}
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="measure mt-4 text-[0.9375rem] leading-relaxed text-muted">
+              <p className="measure mt-4 text-[1rem] leading-relaxed text-muted">
                 We have not published a course-by-course list for this institution. Course
                 availability changes each admission year and is confirmed with the institution
                 before you apply.
@@ -100,7 +100,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
               {routes.map((r) => (
                 <div key={r.id} className="py-4">
                   <dt className="text-[1.0625rem] font-medium text-ink">{r.label}</dt>
-                  <dd className="measure mt-1 text-[0.9375rem] text-muted">{r.blurb}</dd>
+                  <dd className="measure mt-1 text-[1rem] text-muted">{r.blurb}</dd>
                 </div>
               ))}
             </dl>
@@ -114,7 +114,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
             </p>
             <Link
               href="/fee-structure"
-              className="mt-5 inline-block text-[0.9375rem] font-medium text-ink underline decoration-rule decoration-2 hover:decoration-ink"
+              className="mt-5 inline-block text-[1rem] font-medium text-ink underline decoration-rule decoration-2 hover:decoration-ink"
             >
               Request the fee schedule
             </Link>
@@ -147,7 +147,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
                   }
                 />
               </dl>
-              <p className="mt-5 border-t border-rule pt-4 text-sm leading-relaxed text-muted">
+              <p className="mt-5 border-t border-rule pt-4 text-[0.9375rem] leading-relaxed text-muted">
                 Listing this institution does not confirm a formal authorised partnership or a
                 direct admission arrangement between {college.name} and {site.name}.
               </p>
@@ -155,7 +155,7 @@ export default async function CollegePage({ params }: { params: Promise<{ slug: 
 
             <div className="mt-6 border border-rule bg-shell p-6">
               <h2 className="text-xl">Ask about this college</h2>
-              <p className="mt-2 text-[0.9375rem] text-muted">
+              <p className="mt-2 text-[1rem] text-muted">
                 Seats, fees and eligibility for {college.name}.
               </p>
               <div className="mt-5">

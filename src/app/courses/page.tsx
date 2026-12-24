@@ -26,15 +26,15 @@ export default function CoursesPage() {
             <li key={c.slug} id={c.slug} className="bg-white p-6 md:p-7">
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="text-2xl">{c.name}</h2>
-                <span className="text-sm text-muted">
+                <span className="text-[0.9375rem] text-muted">
                   {c.durationYears} {c.durationYears === 1 ? "year" : "years"}
                 </span>
               </div>
-              <p className="mt-1 text-[0.9375rem] text-muted">
+              <p className="mt-1 text-[1rem] text-muted">
                 {streams.find((s) => s.id === c.stream)?.label}
               </p>
-              <p className="measure mt-4 text-[0.9375rem] leading-relaxed text-muted">{c.summary}</p>
-              <dl className="mt-5 text-[0.9375rem]">
+              <p className="measure mt-4 text-[1rem] leading-relaxed text-muted">{c.summary}</p>
+              <dl className="mt-5 text-[1rem]">
                 <div className="border-t border-rule py-3">
                   <dt className="text-muted">Eligibility</dt>
                   <dd className="mt-1 text-ink">{c.eligibility}</dd>
@@ -50,7 +50,7 @@ export default function CoursesPage() {
               </dl>
               <Link
                 href={`/colleges?stream=${c.stream}`}
-                className="mt-4 inline-block text-[0.9375rem] font-medium text-ink underline decoration-rule decoration-2 hover:decoration-ink"
+                className="mt-4 inline-block text-[1rem] font-medium text-ink underline decoration-rule decoration-2 hover:decoration-ink"
               >
                 Colleges offering this
               </Link>

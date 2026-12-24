@@ -26,13 +26,13 @@ export function CollegeBrowser() {
   );
 
   const selectClass =
-    "border border-rule bg-white px-3 py-2.5 text-[0.9375rem] text-body";
+    "border border-rule bg-white px-3 py-2.5 text-[1rem] text-body";
 
   return (
     <div>
       <div className="grid gap-3 border border-rule bg-white p-4 md:grid-cols-[1.4fr_1fr_1fr]">
         <label className="grid gap-1.5">
-          <span className="text-sm text-muted">Search by name or locality</span>
+          <span className="text-[0.9375rem] text-muted">Search by name or locality</span>
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -41,7 +41,7 @@ export function CollegeBrowser() {
           />
         </label>
         <label className="grid gap-1.5">
-          <span className="text-sm text-muted">Stream</span>
+          <span className="text-[0.9375rem] text-muted">Stream</span>
           <select value={stream} onChange={(e) => setStream(e.target.value)} className={selectClass}>
             <option value="">All streams</option>
             {streams.map((s) => (
@@ -52,7 +52,7 @@ export function CollegeBrowser() {
           </select>
         </label>
         <label className="grid gap-1.5">
-          <span className="text-sm text-muted">Admission route</span>
+          <span className="text-[0.9375rem] text-muted">Admission route</span>
           <select value={route} onChange={(e) => setRoute(e.target.value)} className={selectClass}>
             <option value="">All routes</option>
             {admissionRoutes.map((r) => (
@@ -64,7 +64,7 @@ export function CollegeBrowser() {
         </label>
       </div>
 
-      <p aria-live="polite" className="mt-6 text-[0.9375rem] text-muted">
+      <p aria-live="polite" className="mt-6 text-[1rem] text-muted">
         {results.length} {results.length === 1 ? "institution" : "institutions"}
         {stream ? ` in ${streams.find((s) => s.id === stream)?.label.toLowerCase()}` : ""}
       </p>

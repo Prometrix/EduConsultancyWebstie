@@ -22,7 +22,7 @@ export function Hero() {
             <h1 className="measure-tight text-[2.5rem] !text-white sm:text-[3.25rem] md:text-[4rem]">
               The seat, the fee and the deadline, in writing before you pay anything.
             </h1>
-            <p className="measure mt-7 text-lg text-white/70">
+            <p className="measure mt-7 text-lg text-white/85">
               Admission guidance for colleges and universities across India, from our offices in{" "}
               {site.cities.join(" and ")} &mdash; course selection, eligibility, applications,
               documentation and coordination with the institution until the seat is confirmed.
@@ -37,13 +37,13 @@ export function Hero() {
               </ButtonLink>
             </div>
 
-            <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-white/12 pt-8 sm:grid-cols-4 lg:max-w-xl">
+            <dl className="mt-12 grid grid-cols-2 gap-x-10 gap-y-7 border-t border-white/12 pt-8 lg:max-w-md">
               {site.stats.map((s) => (
                 <div key={s.label}>
                   <dt className="tnum font-display text-[2.75rem] leading-none font-bold !text-white">
                     {s.value.startsWith("TODO") ? "—" : s.value}
                   </dt>
-                  <dd className="micro-tight mt-2 text-white/55">{s.label}</dd>
+                  <dd className="micro-tight mt-2 text-white/80">{s.label}</dd>
                 </div>
               ))}
             </dl>

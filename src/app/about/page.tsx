@@ -59,7 +59,7 @@ export default function AboutPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-[0.9375rem] text-muted">
+            <p className="mt-6 text-[1rem] text-muted">
               If anyone &mdash; including a partner referring you to us &mdash; tells you a seat is
               guaranteed before the institution has confirmed it, that promise is not ours.
             </p>
@@ -95,7 +95,7 @@ export default function AboutPage() {
             </p>
             <ul className="mt-7 flex flex-wrap gap-2">
               {site.brand.values.map((v) => (
-                <li key={v} className="border border-rule bg-shell px-3 py-1.5 text-[0.9375rem]">
+                <li key={v} className="border border-rule bg-shell px-3 py-1.5 text-[1rem]">
                   {v}
                 </li>
               ))}
@@ -114,7 +114,7 @@ export default function AboutPage() {
               ))}
             </ul>
             <h3 className="mt-10 text-xl">What we commit to, on every admission</h3>
-            <ul className="mt-5 grid gap-2 text-[0.9375rem]">
+            <ul className="mt-5 grid gap-2 text-[1rem]">
               {serviceCommitments.map((c) => (
                 <li key={c} className="flex gap-2.5 border-b border-rule pb-2">
                   <span aria-hidden className="text-signal">
@@ -164,8 +164,8 @@ export default function AboutPage() {
                 title="Photograph goes here"
               />
               <h3 className="text-xl">{m.name}</h3>
-              <p className="mt-1 text-[0.9375rem] text-muted">{m.role}</p>
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-muted">{m.bio}</p>
+              <p className="mt-1 text-[1rem] text-muted">{m.role}</p>
+              <p className="mt-3 text-[1rem] leading-relaxed text-muted">{m.bio}</p>
             </li>
           ))}
         </ul>

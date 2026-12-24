@@ -23,11 +23,11 @@ function Field({
 }) {
   return (
     <label className="grid gap-1.5">
-      <span className="text-[0.9375rem] font-medium text-ink">{label}</span>
+      <span className="text-[1rem] font-medium text-ink">{label}</span>
       {children}
-      {hint && !error ? <span className="text-sm text-muted">{hint}</span> : null}
+      {hint && !error ? <span className="text-[0.9375rem] text-muted">{hint}</span> : null}
       {error ? (
-        <span role="alert" className="text-sm text-alert">
+        <span role="alert" className="text-[0.9375rem] text-alert">
           {error}
         </span>
       ) : null}
@@ -36,7 +36,7 @@ function Field({
 }
 
 const inputClass =
-  "border border-rule bg-white px-3.5 py-2.5 text-[0.9375rem] text-body placeholder:text-muted/70";
+  "border border-rule bg-white px-3.5 py-2.5 text-[1rem] text-body placeholder:text-faint";
 
 function Submit() {
   const { pending } = useFormStatus();
@@ -65,7 +65,7 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
           reference is <span className="font-medium text-ink">{state.reference}</span> &mdash;
           quote it if you call us first.
         </p>
-        <p className="mt-4 text-[0.9375rem] text-muted">
+        <p className="mt-4 text-[1rem] text-muted">
           In a hurry?{" "}
           <a
             href={`tel:${site.phones[0].tel}`}
@@ -81,7 +81,7 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
   return (
     <form action={action} className="grid gap-5">
       {state.status === "error" ? (
-        <p role="alert" className="bg-[#f6e9e9] px-4 py-3 text-[0.9375rem] text-alert">
+        <p role="alert" className="bg-[#f6e9e9] px-4 py-3 text-[1rem] text-alert">
           {state.message}
         </p>
       ) : null}
@@ -108,7 +108,7 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
       </Field>
 
       <fieldset>
-        <legend className="text-[0.9375rem] font-medium text-ink">Which admission year?</legend>
+        <legend className="text-[1rem] font-medium text-ink">Which admission year?</legend>
         <div className="mt-2.5 flex flex-wrap gap-2">
           {[
             { v: "current", l: `${site.admissionSession} intake` },
@@ -125,7 +125,7 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
           ))}
         </div>
         {errors.intake ? (
-          <p role="alert" className="mt-2 text-sm text-alert">
+          <p role="alert" className="mt-2 text-[0.9375rem] text-alert">
             {errors.intake}
           </p>
         ) : null}
@@ -187,7 +187,7 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
         className="hidden"
       />
 
-      <label className="flex items-start gap-3 text-[0.9375rem]">
+      <label className="flex items-start gap-3 text-[1rem]">
         <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-[#f5a524]" required />
         <span className={errors.consent ? "text-alert" : "text-body"}>
           A counsellor may call or message me about this enquiry. I have read the{" "}
@@ -200,7 +200,7 @@ export function EnquiryForm({ compact = false }: { compact?: boolean }) {
 
       <div className="flex flex-wrap items-center gap-4">
         <Submit />
-        <span className="text-sm text-muted">No fee is payable to send this.</span>
+        <span className="text-[0.9375rem] text-muted">No fee is payable to send this.</span>
       </div>
     </form>
   );

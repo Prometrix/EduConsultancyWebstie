@@ -39,7 +39,7 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
       <Section>
         <div className="measure">
           <div className="mb-10 border-l-2 border-ink bg-white p-5">
-            <p className="text-[0.9375rem] leading-relaxed text-body">
+            <p className="text-[1rem] leading-relaxed text-body">
               This page is a structure, not finished legal text. It must be written or approved by
               someone qualified before launch.{" "}
               <NeedsInfo>
@@ -66,7 +66,7 @@ export default async function LegalPage({ params }: { params: Promise<{ slug: st
             </section>
           ))}
 
-          <p className="mt-12 text-[0.9375rem] text-muted">
+          <p className="mt-12 text-[1rem] text-muted">
             Questions about this page go to{" "}
             <a
               href={`mailto:${site.emails.grievance}`}

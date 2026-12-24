@@ -33,10 +33,10 @@ export default function GuidesPage() {
                         {g.title}
                       </Link>
                     </h3>
-                    <p className="measure mt-2 text-[0.9375rem] leading-relaxed text-muted">
+                    <p className="measure mt-2 text-[1rem] leading-relaxed text-muted">
                       {g.excerpt}
                     </p>
-                    <p className="mt-2 text-sm text-muted">
+                    <p className="mt-2 text-[0.9375rem] text-muted">
                       {g.readingMinutes} min read &middot; updated {g.updated}
                     </p>
                   </li>

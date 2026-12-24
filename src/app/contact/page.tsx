@@ -26,8 +26,8 @@ export default function ContactPage() {
               {site.phones.map((p) => (
                 <li key={p.tel} className="py-5">
                   <p className="text-[1.0625rem] font-medium text-ink">{p.label}</p>
-                  <p className="mt-1 text-[0.9375rem] text-muted">{p.note}</p>
-                  <div className="mt-3 flex flex-wrap gap-4 text-[0.9375rem]">
+                  <p className="mt-1 text-[1rem] text-muted">{p.note}</p>
+                  <div className="mt-3 flex flex-wrap gap-4 text-[1rem]">
                     <a href={`tel:${p.tel}`} className="font-medium text-ink hover:underline">
                       {p.display}
                     </a>
@@ -47,7 +47,7 @@ export default function ContactPage() {
             </ul>
 
             <h2 className="mt-12 text-2xl">Email</h2>
-            <ul className="mt-4 grid gap-2 text-[0.9375rem]">
+            <ul className="mt-4 grid gap-2 text-[1rem]">
               <li>
                 Enquiries:{" "}
                 <a
@@ -88,12 +88,12 @@ export default function ContactPage() {
               {site.office.city}, {site.office.state} {site.office.pincode}
             </address>
             {site.branches.map((b) => (
-              <p key={b.city} className="mt-4 text-[0.9375rem] text-muted">
+              <p key={b.city} className="mt-4 text-[1rem] text-muted">
                 We also work out of {b.city}, {b.state}.
               </p>
             ))}
             {site.hours.weekdays ? (
-              <p className="mt-4 text-[0.9375rem] text-muted">
+              <p className="mt-4 text-[1rem] text-muted">
                 {site.hours.weekdays}
                 {site.hours.weekend ? (
                   <>
@@ -104,7 +104,7 @@ export default function ContactPage() {
               </p>
             ) : null}
 
-            <div className="mt-6 grid aspect-[16/9] w-full place-items-center border border-dashed border-rule bg-white text-sm text-muted">
+            <div className="mt-6 grid aspect-[16/9] w-full place-items-center border border-dashed border-rule bg-white text-[0.9375rem] text-muted">
               Map embed
             </div>
             <NeedsInfo>
@@ -115,7 +115,7 @@ export default function ContactPage() {
 
           <div className="border border-rule bg-white p-6 md:p-8">
             <h2 className="text-2xl">Request a callback</h2>
-            <p className="measure mt-3 text-[0.9375rem] text-muted">
+            <p className="measure mt-3 text-[1rem] text-muted">
               One form for every course and institution we work with.{" "}
               {site.hours.responsePromise}
             </p>

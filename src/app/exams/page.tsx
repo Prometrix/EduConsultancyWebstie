@@ -29,11 +29,11 @@ export default function ExamsPage() {
             >
               <div>
                 <h2 className="text-2xl">{e.name}</h2>
-                <p className="mt-1 text-[0.9375rem] text-muted">{e.fullName}</p>
-                <p className="measure mt-4 text-[0.9375rem] leading-relaxed text-body">
+                <p className="mt-1 text-[1rem] text-muted">{e.fullName}</p>
+                <p className="measure mt-4 text-[1rem] leading-relaxed text-body">
                   {e.summary}
                 </p>
-                <dl className="mt-5 text-[0.9375rem]">
+                <dl className="mt-5 text-[1rem]">
                   <div className="border-t border-rule py-3">
                     <dt className="text-muted">Conducted by</dt>
                     <dd className="mt-1 text-ink">{e.conductingBody}</dd>
@@ -50,13 +50,13 @@ export default function ExamsPage() {
               </div>
 
               <div className="bg-shell p-5">
-                <h3 className="text-[0.9375rem] font-semibold text-ink">Dates</h3>
-                <p className="mt-3 text-[0.9375rem] leading-relaxed text-body">
+                <h3 className="text-[1rem] font-semibold text-ink">Dates</h3>
+                <p className="mt-3 text-[1rem] leading-relaxed text-body">
                   Registration, exam and result dates for {e.name} are announced by{" "}
                   {e.conductingBody} and change every year. We do not reprint them here, because a
                   date that is one week stale on this page can cost a student the attempt.
                 </p>
-                <p className="mt-3 text-[0.9375rem] leading-relaxed text-body">
+                <p className="mt-3 text-[1rem] leading-relaxed text-body">
                   Check the official notification, or ask us and we will track the windows that
                   apply to your shortlist.
                 </p>

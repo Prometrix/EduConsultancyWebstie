@@ -36,11 +36,11 @@ export default function FeeStructurePage() {
                   className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-4"
                 >
                   <span className="text-[1.0625rem] font-medium text-ink">{item.title}</span>
-                  <span className="text-[0.9375rem] text-muted">{item.detail}</span>
+                  <span className="text-[1rem] text-muted">{item.detail}</span>
                 </li>
               ))}
             </ul>
-            <p className="measure mt-6 border-l-2 border-rule pl-4 text-[0.9375rem] leading-relaxed text-muted">
+            <p className="measure mt-6 border-l-2 border-rule pl-4 text-[1rem] leading-relaxed text-muted">
               We do not publish fee figures. Every institution sets its own, they change each
               admission year, and they differ by admission route. Name the course and institution
               and we will get you the current schedule, with the one-time items separated from the
@@ -64,7 +64,7 @@ export default function FeeStructurePage() {
               {scholarshipGuidance.map((s) => (
                 <li key={s.title} className="py-4">
                   <h3 className="text-[1.0625rem] font-medium text-ink">{s.title}</h3>
-                  <p className="measure mt-1.5 text-[0.9375rem] leading-relaxed text-body">
+                  <p className="measure mt-1.5 text-[1rem] leading-relaxed text-body">
                     {s.detail}
                   </p>
                 </li>
@@ -82,11 +82,11 @@ export default function FeeStructurePage() {
                   >
                     {p.name}
                   </a>
-                  <p className="mt-1 text-[0.9375rem] text-muted">{p.detail}</p>
+                  <p className="mt-1 text-[1rem] text-muted">{p.detail}</p>
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-[0.9375rem] text-muted">
+            <p className="mt-5 text-[1rem] text-muted">
               Approval is the scheme&apos;s decision, never ours, and we take no share of a
               scholarship or a waiver.
             </p>
@@ -102,12 +102,12 @@ export default function FeeStructurePage() {
             </p>
             <ul className="mt-6 flex flex-wrap gap-2">
               {loanLenders.map((l) => (
-                <li key={l} className="border border-rule bg-white px-3 py-1.5 text-[0.9375rem]">
+                <li key={l} className="border border-rule bg-white px-3 py-1.5 text-[1rem]">
                   {l}
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-sm text-muted">
+            <p className="mt-3 text-[0.9375rem] text-muted">
               Listed because we have taken families through their processes. This is not a
               representation or referral arrangement with any bank.
             </p>
@@ -131,7 +131,7 @@ export default function FeeStructurePage() {
           <aside className="lg:sticky lg:top-32 lg:self-start">
             <div className="border border-rule bg-white p-6">
               <h2 className="text-xl">Ask for a fee schedule</h2>
-              <p className="mt-2 text-[0.9375rem] text-muted">
+              <p className="mt-2 text-[1rem] text-muted">
                 Name the course and institution. We will send the current schedule and flag
                 anything that is one-time rather than annual.
               </p>
@@ -165,7 +165,7 @@ export default function FeeStructurePage() {
           ].map((r) => (
             <li key={r.t} className="bg-white p-6">
               <h3 className="text-xl leading-snug">{r.t}</h3>
-              <p className="mt-3 text-[0.9375rem] leading-relaxed text-body">{r.d}</p>
+              <p className="mt-3 text-[1rem] leading-relaxed text-body">{r.d}</p>
             </li>
           ))}
         </ol>

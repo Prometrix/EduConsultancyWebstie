@@ -50,14 +50,14 @@ export default function EnquiryPage() {
                   </span>
                   <div>
                     <p className="text-[1.0625rem] font-medium text-ink">{item.t}</p>
-                    <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted">{item.d}</p>
+                    <p className="mt-1 text-[1rem] leading-relaxed text-muted">{item.d}</p>
                   </div>
                 </li>
               ))}
             </ol>
 
             <h2 className="mt-12 text-2xl">Documents to have ready</h2>
-            <ul className="mt-4 grid gap-2 text-[0.9375rem] text-body">
+            <ul className="mt-4 grid gap-2 text-[1rem] text-body">
               {[
                 "Class 10 and Class 12 marksheets",
                 "Entrance exam scorecard, if you have one",
@@ -78,7 +78,7 @@ export default function EnquiryPage() {
               promise above
             </NeedsInfo>
 
-            <p className="mt-10 text-sm leading-relaxed text-muted">
+            <p className="mt-10 text-[0.9375rem] leading-relaxed text-muted">
               We use these details to respond to this enquiry and, with your instruction, to file
               applications. {processSteps.length} stages, one counsellor.
             </p>

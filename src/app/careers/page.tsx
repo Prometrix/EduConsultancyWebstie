@@ -38,7 +38,7 @@ export default function CareersPage() {
               <li key={j.slug} className="border border-rule bg-white p-6 md:p-7">
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
                   <h2 className="text-2xl">{j.title}</h2>
-                  <p className="text-[0.9375rem] text-muted">
+                  <p className="text-[1rem] text-muted">
                     {j.type} &middot; {j.location} &middot; {j.team}
                   </p>
                 </div>
@@ -47,8 +47,8 @@ export default function CareersPage() {
                 </p>
                 <div className="mt-6 grid gap-8 md:grid-cols-2">
                   <div>
-                    <h3 className="text-[0.9375rem] font-semibold text-ink">The work</h3>
-                    <ul className="mt-3 grid gap-2 text-[0.9375rem] text-body">
+                    <h3 className="text-[1rem] font-semibold text-ink">The work</h3>
+                    <ul className="mt-3 grid gap-2 text-[1rem] text-body">
                       {j.responsibilities.map((r) => (
                         <li key={r} className="flex gap-2.5 border-b border-rule pb-2">
                           <span aria-hidden className="text-ink">
@@ -60,8 +60,8 @@ export default function CareersPage() {
                     </ul>
                   </div>
                   <div>
-                    <h3 className="text-[0.9375rem] font-semibold text-ink">What we need</h3>
-                    <ul className="mt-3 grid gap-2 text-[0.9375rem] text-body">
+                    <h3 className="text-[1rem] font-semibold text-ink">What we need</h3>
+                    <ul className="mt-3 grid gap-2 text-[1rem] text-body">
                       {j.requirements.map((r) => (
                         <li key={r} className="flex gap-2.5 border-b border-rule pb-2">
                           <span aria-hidden className="text-ink">

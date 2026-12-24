@@ -37,7 +37,7 @@ export function Finder() {
       className="border border-white/15 bg-white/[0.06] p-5 backdrop-blur-sm md:p-6"
     >
       <fieldset>
-        <legend className="text-[0.9375rem] text-white/70">I am looking for</legend>
+        <legend className="text-[1rem] text-white/85">I am looking for</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {levels.map((l) => (
             <label
@@ -45,7 +45,7 @@ export function Finder() {
               className={`micro cursor-pointer px-4 py-2 transition-colors ${
                 level === l.id
                   ? "bg-white font-medium text-ink"
-                  : "text-white/75 ring-1 ring-white/25 hover:bg-white/10"
+                  : "text-white/85 ring-1 ring-white/25 hover:bg-white/10"
               }`}
             >
               <input
@@ -67,11 +67,11 @@ export function Finder() {
 
       <div className="mt-5 grid gap-3 md:grid-cols-[1.2fr_1fr_auto]">
         <label className="grid gap-1.5">
-          <span className="text-sm text-white/60">Stream</span>
+          <span className="text-[0.9375rem] text-white/80">Stream</span>
           <select
             value={filter}
             onChange={(e) => setFilter(e.target.value)}
-            className="border border-white/20 bg-ink px-3 py-2.5 text-[0.9375rem] text-white"
+            className="border border-white/20 bg-ink px-3 py-2.5 text-[1rem] text-white"
           >
             <option value="">Any</option>
             {streams.map((o) => (
@@ -83,11 +83,11 @@ export function Finder() {
         </label>
 
         <label className="grid gap-1.5">
-          <span className="text-sm text-white/60">City</span>
+          <span className="text-[0.9375rem] text-white/80">City</span>
           <select
             value={city}
             onChange={(e) => setCity(e.target.value)}
-            className="border border-white/20 bg-ink px-3 py-2.5 text-[0.9375rem] text-white"
+            className="border border-white/20 bg-ink px-3 py-2.5 text-[1rem] text-white"
           >
             <option value="">Any</option>
             {site.cities.map((c) => (

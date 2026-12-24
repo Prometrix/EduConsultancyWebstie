@@ -41,7 +41,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           { label: "Guides", href: "/guides" },
         ]}
       >
-        <p className="text-[0.9375rem] text-white/60">
+        <p className="text-[1rem] text-white/80">
           {guide.readingMinutes} min read &middot; updated {guide.updated} &middot; {guide.author}
         </p>
       </PageHeader>
@@ -64,7 +64,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <ul className="mt-4 divide-y divide-rule border-y border-rule">
               {related.map((g) => (
                 <li key={g.slug} className="py-3.5">
-                  <Link href={`/guides/${g.slug}`} className="text-[0.9375rem] font-medium text-ink hover:underline">
+                  <Link href={`/guides/${g.slug}`} className="text-[1rem] font-medium text-ink hover:underline">
                     {g.title}
                   </Link>
                 </li>

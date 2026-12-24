@@ -18,7 +18,7 @@ export function CtaBand({
             <h2 className="max-w-[26ch] text-3xl !text-white md:text-[2.5rem] md:leading-[1.1]">
               {title}
             </h2>
-            <p className="measure mt-5 text-white/70">{lead}</p>
+            <p className="measure mt-5 text-white/85">{lead}</p>
           </div>
           <div className="flex flex-wrap gap-3 lg:justify-end">
             <ButtonLink href={primary.href} tone="invert">
@@ -26,7 +26,7 @@ export function CtaBand({
             </ButtonLink>
             <a
               href={`tel:${site.phones[0].tel}`}
-              className="inline-flex items-center px-5 py-3 text-[0.9375rem] font-medium text-white ring-1 ring-white/35 hover:bg-white/10"
+              className="inline-flex items-center px-5 py-3 text-[1rem] font-medium text-white ring-1 ring-white/35 hover:bg-white/10"
             >
               Call {site.phones[0].display}
             </a>

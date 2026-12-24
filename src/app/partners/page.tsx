@@ -29,7 +29,7 @@ export default function PartnersPage() {
             <p className="mt-3 text-[1.0625rem] text-ink">
               channel partners and sub-consultants in the network
             </p>
-            <p className="mt-4 text-sm text-muted">
+            <p className="mt-4 text-[0.9375rem] text-muted">
               A company-reported figure. Ask us for the detail behind it before you sign anything.
             </p>
           </div>
@@ -39,7 +39,7 @@ export default function PartnersPage() {
               {partnerPropositions.map((p) => (
                 <li key={p.title} className="py-4">
                   <h3 className="text-[1.0625rem] font-medium text-ink">{p.title}</h3>
-                  <p className="measure mt-1.5 text-[0.9375rem] leading-relaxed text-body">
+                  <p className="measure mt-1.5 text-[1rem] leading-relaxed text-body">
                     {p.detail}
                   </p>
                 </li>
@@ -62,7 +62,7 @@ export default function PartnersPage() {
                 {String(s.step).padStart(2, "0")}
               </span>
               <h3 className="mt-4 text-[1.0625rem] leading-snug">{s.title}</h3>
-              <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-body">{s.detail}</p>
+              <p className="mt-3 flex-1 text-[1rem] leading-relaxed text-body">{s.detail}</p>
             </li>
           ))}
         </ol>

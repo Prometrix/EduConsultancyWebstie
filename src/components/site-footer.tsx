@@ -11,17 +11,21 @@ const COPYRIGHT_YEAR = 2026; // TODO: bump each January, or render client-side.
 function FooterColumn({
   title,
   links,
+  className,
+  columns,
 }: {
   title: string;
   links: readonly { label: string; href: string }[];
+  className?: string;
+  columns?: boolean;
 }) {
   return (
-    <div>
-      <h3 className="micro mb-4 !text-white/45">{title}</h3>
-      <ul className="grid gap-2.5">
+    <div className={className}>
+      <h3 className="micro mb-4 !text-white/70">{title}</h3>
+      <ul className={`grid gap-2.5${columns ? " lg:grid-cols-2 lg:gap-x-10" : ""}`}>
         {links.map((l) => (
           <li key={l.href + l.label}>
-            <Link href={l.href} className="text-[0.9375rem] text-white/60 hover:text-white">
+            <Link href={l.href} className="text-[1rem] text-white/80 hover:text-white">
               {l.label}
             </Link>
           </li>
@@ -37,18 +41,18 @@ export function SiteFooter() {
   const year = COPYRIGHT_YEAR;
 
   return (
-    <footer className="bg-ink text-white/70">
+    <footer className="bg-ink text-white/85">
       <div className="mx-auto max-w-[76rem] px-5 py-16 sm:px-8 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_2fr]">
           {/* Brand and contact */}
           <div>
             <Logo title={site.name} className="text-white" />
-            <p className="measure-tight mt-5 text-[0.9375rem] text-white/60">{site.tagline}</p>
+            <p className="measure-tight mt-5 text-[1rem] text-white/80">{site.tagline}</p>
 
-            <dl className="mt-8 grid gap-5 text-[0.9375rem]">
+            <dl className="mt-8 grid gap-5 text-[1rem]">
               <div>
-                <dt className="micro text-white/45">Office</dt>
-                <dd className="mt-1 text-white/80">
+                <dt className="micro text-white/70">Office</dt>
+                <dd className="mt-1 text-white/90">
                   {site.office.line1}
                   <br />
                   {site.office.line2}
@@ -59,24 +63,24 @@ export function SiteFooter() {
                 </dd>
               </div>
               <div>
-                <dt className="micro text-white/45">Helplines</dt>
+                <dt className="micro text-white/70">Helplines</dt>
                 <dd className="mt-1 grid gap-1">
                   {site.phones.map((p) => (
                     <span key={p.tel} className="block">
-                      <a href={`tel:${p.tel}`} className="text-white/80 hover:text-white">
+                      <a href={`tel:${p.tel}`} className="text-white/90 hover:text-white">
                         {p.display}
                       </a>
-                      <span className="text-white/45"> &middot; {p.label}</span>
+                      <span className="text-white/70"> &middot; {p.label}</span>
                     </span>
                   ))}
                 </dd>
               </div>
               <div>
-                <dt className="micro text-white/45">Email</dt>
+                <dt className="micro text-white/70">Email</dt>
                 <dd className="mt-1">
                   <a
                     href={`mailto:${site.emails.enquiries}`}
-                    className="text-white/80 hover:text-white"
+                    className="text-white/90 hover:text-white"
                   >
                     {site.emails.enquiries}
                   </a>
@@ -84,8 +88,8 @@ export function SiteFooter() {
               </div>
               {site.hours.weekdays ? (
                 <div>
-                  <dt className="micro text-white/45">Hours</dt>
-                  <dd className="mt-1 text-white/80">
+                  <dt className="micro text-white/70">Hours</dt>
+                  <dd className="mt-1 text-white/90">
                     {site.hours.weekdays}
                     {site.hours.weekend ? (
                       <>
@@ -99,7 +103,7 @@ export function SiteFooter() {
             </dl>
 
             <div className="mt-8">
-              <p className="micro text-white/45">Follow</p>
+              <p className="micro text-white/70">Follow</p>
               <ul className="mt-2 flex flex-wrap gap-3">
                 {site.social.map((s) => (
                   <li key={s.label}>
@@ -108,12 +112,12 @@ export function SiteFooter() {
                         href={s.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[0.9375rem] text-white/80 hover:text-white"
+                        className="text-[1rem] text-white/90 hover:text-white"
                       >
                         {s.label}
                       </a>
                     ) : (
-                      <span className="text-[0.9375rem] text-white/35 line-through">
+                      <span className="text-[1rem] text-white/60 line-through">
                         {s.label}
                       </span>
                     )}
@@ -143,17 +147,19 @@ export function SiteFooter() {
             />
             <FooterColumn
               title="Guides"
+              className="lg:col-span-2"
               links={guides.slice(0, 6).map((g) => ({
                 label: g.title,
                 href: `/guides/${g.slug}`,
               }))}
+              columns
             />
             <FooterColumn title="Policies" links={legalNav} />
           </div>
         </div>
 
         <div className="mt-14 border-t border-white/12 pt-7">
-          <p className="measure text-xs leading-relaxed text-white/45">
+          <p className="measure text-[0.875rem] leading-relaxed text-white/70">
             Admission decisions are made by institutions, not by us. Fees, seat availability and
             dates on this site are indicative and change without notice; the institution&apos;s own
             published schedule prevails.{" "}
@@ -162,7 +168,7 @@ export function SiteFooter() {
               commission (if so it must be disclosed here)
             </NeedsInfo>
           </p>
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 text-xs text-white/45">
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-4 text-[0.875rem] text-white/70">
             <p>
               &copy; {year} {site.legalEntity.startsWith("TODO") ? site.name : site.legalEntity}. All
               rights reserved.

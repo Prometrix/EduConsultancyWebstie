@@ -90,7 +90,7 @@ export function Section({
   const surfaces = {
     paper: "bg-shell",
     white: "bg-white",
-    ink: "bg-ink text-white/80",
+    ink: "bg-ink text-white/90",
   } as const;
   return (
     <section id={id} className={`${surfaces[surface]} ${className}`}>
@@ -131,7 +131,7 @@ export function SectionHead({
     <div className="mb-10 flex flex-col gap-5 md:mb-14 md:flex-row md:items-end md:justify-between">
       <div>
         {eyebrow ? (
-          <p className={`micro mb-4 ${onInk ? "text-white/50" : "text-muted"}`}>{eyebrow}</p>
+          <p className={`micro mb-4 ${onInk ? "text-white/75" : "text-muted"}`}>{eyebrow}</p>
         ) : null}
         <h2
           className={`text-[1.75rem] md:text-[2.5rem] ${onInk ? "!text-white" : ""}`}
@@ -139,7 +139,7 @@ export function SectionHead({
           {title}
         </h2>
         {lead ? (
-          <p className={`measure mt-4 text-[1.0625rem] ${onInk ? "text-white/70" : "text-muted"}`}>
+          <p className={`measure mt-4 text-[1.0625rem] ${onInk ? "text-white/85" : "text-muted"}`}>
             {lead}
           </p>
         ) : null}
@@ -167,7 +167,7 @@ export function PageHeader({
       <Container className="pt-28 pb-14 md:pt-36 md:pb-20">
         {breadcrumb ? (
           <nav aria-label="Breadcrumb" className="mb-6">
-            <ol className="micro flex flex-wrap items-center gap-2 text-white/55">
+            <ol className="micro flex flex-wrap items-center gap-2 text-white/80">
               {breadcrumb.map((b, i) => (
                 <li key={b.href} className="flex items-center gap-2">
                   {i > 0 ? <span aria-hidden>/</span> : null}
@@ -182,7 +182,7 @@ export function PageHeader({
         <h1 className="max-w-[24ch] text-[2.5rem] !text-white md:text-[3.5rem]">
           {title}
         </h1>
-        {lead ? <p className="measure mt-6 text-lg text-white/70">{lead}</p> : null}
+        {lead ? <p className="measure mt-6 text-lg text-white/85">{lead}</p> : null}
         {children ? <div className="mt-9">{children}</div> : null}
       </Container>
     </header>
@@ -199,7 +199,7 @@ export function PageHeader({
 export function NeedsInfo({ children }: { children: ReactNode }) {
   if (process.env.NEXT_PUBLIC_SHOW_TODOS === "false") return null;
   return (
-    <span className="my-1 inline-flex items-start gap-2 border border-dashed border-flag/60 bg-[#fdf8ec] px-2 py-1 text-xs leading-snug text-flag">
+    <span className="my-1 inline-flex items-start gap-2 border border-dashed border-flag/60 bg-[#fdf8ec] px-2 py-1 text-[0.875rem] leading-snug text-flag">
       <span aria-hidden className="font-semibold">
         ?
       </span>
@@ -217,7 +217,7 @@ export function DataRow({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-rule py-3 last:border-0">
       <dt className="micro text-muted">{label}</dt>
-      <dd className="tnum text-right text-[0.9375rem] font-medium text-ink">{value}</dd>
+      <dd className="tnum text-right text-[1rem] font-medium text-ink">{value}</dd>
     </div>
   );
 }

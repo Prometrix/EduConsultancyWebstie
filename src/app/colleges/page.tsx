@@ -25,7 +25,7 @@ export default function CollegesPage() {
         <Suspense fallback={<p className="text-muted">Loading filters...</p>}>
           <CollegeBrowser />
         </Suspense>
-        <p className="measure mt-10 border-l-2 border-rule pl-4 text-[0.9375rem] leading-relaxed text-muted">
+        <p className="measure mt-10 border-l-2 border-rule pl-4 text-[1rem] leading-relaxed text-muted">
           This list represents institutions within our admission guidance network. It does not
           confirm that every institution has a formal authorised partnership or direct admission
           arrangement with {site.name}.
@@ -48,14 +48,14 @@ export default function CollegesPage() {
           {admissionRoutes.map((r) => (
             <div key={r.id} className="bg-white p-6">
               <dt className="text-[1.0625rem] font-semibold text-ink">{r.label}</dt>
-              <dd className="measure mt-2 text-[0.9375rem] leading-relaxed text-body">{r.blurb}</dd>
+              <dd className="measure mt-2 text-[1rem] leading-relaxed text-body">{r.blurb}</dd>
             </div>
           ))}
         </dl>
       </Section>
 
       <Container className="py-10">
-        <p className="measure text-sm text-muted">
+        <p className="measure text-[0.9375rem] text-muted">
           Listings are informational and no listing position is for sale. Seat availability,
           eligibility and admission approval rest with the institution or the admission authority.
         </p>

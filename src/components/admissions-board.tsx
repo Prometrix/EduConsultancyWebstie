@@ -21,7 +21,7 @@ export function AdmissionsBoard({ heading = "The admission year" }: { heading?: 
     <div className="overflow-hidden border border-white/15 bg-white">
       <div className="flex items-baseline justify-between gap-4 border-b border-rule px-5 py-4">
         <h2 className="text-lg font-semibold">{heading}</h2>
-        <span className="text-xs text-muted">Bengaluru intake</span>
+        <span className="text-[0.875rem] text-muted">Bengaluru intake</span>
       </div>
 
       <ol className="divide-y divide-rule">
@@ -47,7 +47,7 @@ export function AdmissionsBoard({ heading = "The admission year" }: { heading?: 
                     </span>
                   )}
                 </div>
-                <p className="mt-0.5 text-sm text-muted">{phase.range}</p>
+                <p className="mt-0.5 text-[0.9375rem] text-muted">{phase.range}</p>
               </div>
             </li>
           );
@@ -57,7 +57,7 @@ export function AdmissionsBoard({ heading = "The admission year" }: { heading?: 
       <div className="border-t border-rule px-5 py-4">
         <Link
           href="/calendar"
-          className="text-sm font-medium text-ink underline decoration-rule decoration-2 underline-offset-4 hover:decoration-ink"
+          className="text-[0.9375rem] font-medium text-ink underline decoration-rule decoration-2 underline-offset-4 hover:decoration-ink"
         >
           What happens in each phase
         </Link>
