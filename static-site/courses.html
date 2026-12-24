@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Courses | Edu Consultancy</title>
+<meta name="description" content="Undergraduate and postgraduate courses with eligibility, entrance exams and where each one leads.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-bar">
+        <a class="logo" href="index.html" aria-label="Edu Consultancy home">
+          <img class="logo__mark" src="assets/brand/mark-white.svg" alt="" width="40" height="51">
+          <img class="logo__word" src="assets/brand/wordmark-white.svg" alt="Edu Consultancy" width="37" height="24">
+        </a>
+
+        <nav class="nav" aria-label="Main">
+          <ul style="display:flex;gap:1.25rem;list-style:none;padding:0;margin:0">
+            <li class="nav__item">
+              <a class="nav__link" href="colleges.html">Colleges<span class="nav__caret" aria-hidden="true"></span></a>
+              <div class="nav__panel"><a href="colleges.html">All institutions</a><a href="colleges.html?stream=engineering">Engineering</a><a href="colleges.html?stream=medical">Medical and health sciences</a><a href="colleges.html?stream=management">Management and MBA</a><a href="colleges.html?stream=science">Science and commerce</a></div>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="courses.html" aria-current="page">Courses</a>
+              
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="exams.html">Entrance exams</a>
+              
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="calendar.html">Admission year</a>
+              
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="fee-structure.html">Fees and funding<span class="nav__caret" aria-hidden="true"></span></a>
+              <div class="nav__panel"><a href="fee-structure.html">What college costs</a><a href="fee-structure.html#scholarships">Scholarships</a><a href="fee-structure.html#loans">Education loans</a></div>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="partners.html">Partner with us</a>
+              
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="guides.html">Guides</a>
+              
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a class="header-phone" href="tel:+919030975889">+91 90309 75889</a>
+          <a class="btn btn--invert" href="enquiry.html">Talk to a counsellor</a>
+          <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="mobile-nav container" id="mobile-nav" data-mobile-nav aria-label="Main, compact">
+      <a href="colleges.html">Colleges</a><a class="is-child" href="colleges.html?stream=engineering">Engineering</a><a class="is-child" href="colleges.html?stream=medical">Medical and health sciences</a><a class="is-child" href="colleges.html?stream=management">Management and MBA</a><a class="is-child" href="colleges.html?stream=science">Science and commerce</a><a href="courses.html">Courses</a><a href="exams.html">Entrance exams</a><a href="calendar.html">Admission year</a><a href="fee-structure.html">Fees and funding</a><a class="is-child" href="fee-structure.html#scholarships">Scholarships</a><a class="is-child" href="fee-structure.html#loans">Education loans</a><a href="partners.html">Partner with us</a><a href="guides.html">Guides</a><a href="about.html">About us</a><a href="services.html">Our services</a><a href="faq.html">Questions</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a>
+      <a href="tel:+919030975889">Call +91 90309 75889</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <header class="page-header">
+      <div class="container">
+        <nav class="breadcrumb micro" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> Courses</nav>
+        <h1>Courses</h1>
+        <p class="page-header__lede">Eligibility, the entrance exams that matter, and what each course leads to. Written for families deciding between two or three options.</p>
+        
+      </div>
+    </header>
+
+    <section class="section">
+      <div class="container" data-filter-root data-filter-noun="courses">
+        <div class="filters">
+          <div class="filters__group" data-filter-key="level">
+            <span class="micro filters__label">Level</span>
+            <div class="chips">
+              <button type="button" class="chip" data-filter-value="" aria-pressed="true">All levels</button>
+              <button type="button" class="chip" data-filter-value="ug" aria-pressed="false">Undergraduate</button>
+              <button type="button" class="chip" data-filter-value="pg" aria-pressed="false">Postgraduate</button>
+            </div>
+          </div>
+          <div class="filters__group" data-filter-key="stream">
+            <span class="micro filters__label">Stream</span>
+            <div class="chips">
+              <button type="button" class="chip" data-filter-value="" aria-pressed="true">All streams</button>
+              <button type="button" class="chip" data-filter-value="engineering" aria-pressed="false">Engineering and technology</button><button type="button" class="chip" data-filter-value="medical" aria-pressed="false">Medical and health sciences</button><button type="button" class="chip" data-filter-value="management" aria-pressed="false">Management and MBA</button><button type="button" class="chip" data-filter-value="computer-applications" aria-pressed="false">Computer applications and IT</button><button type="button" class="chip" data-filter-value="commerce" aria-pressed="false">Commerce and finance</button><button type="button" class="chip" data-filter-value="science" aria-pressed="false">Science and biotechnology</button><button type="button" class="chip" data-filter-value="pharmacy-nursing" aria-pressed="false">Pharmacy and nursing</button>
+            </div>
+          </div>
+        </div>
+
+        <p class="filter-status" data-filter-status aria-live="polite">Showing all 11 courses.</p>
+
+        <ul class="grid grid-2" style="list-style:none;padding:0;margin-top:1.5rem">
+          <li id="be-btech-engineering" class="card" data-filter-item
+            data-level="ug" data-stream="engineering"
+            data-search="BE and B.Tech 10+2 with Physics and Mathematics, plus Chemistry, Biology, Electronics or Computer Science as the third subject. Minimum marks vary by institution and category. KCET COMEDK UGET JEE Main Software engineering Core engineering Data and AI Higher study (M.Tech, MS)">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem">
+              <h2 style="font-size:1.5rem">BE and B.Tech</h2>
+              <span class="small muted nowrap">4 years</span>
+            </div>
+            <p class="small muted">Engineering and technology</p>
+            <p class="muted">The largest share of what we do. Branch choice matters more than most families expect, so we work through rank, branch and campus together rather than chasing a single college name.</p>
+            <dl class="detail-rows">
+              <div><dt>Eligibility</dt><dd>10+2 with Physics and Mathematics, plus Chemistry, Biology, Electronics or Computer Science as the third subject. Minimum marks vary by institution and category.</dd></div>
+              <div><dt>Entrance exams</dt><dd>KCET, COMEDK UGET, JEE Main</dd></div>
+              <div><dt>Leads to</dt><dd>Software engineering, Core engineering, Data and AI, Higher study (M.Tech, MS)</dd></div>
+            </dl>
+            <p><a class="link-arrow" href="colleges.html?stream=engineering">Colleges offering this</a></p>
+          </li><li id="mbbs" class="card" data-filter-item
+            data-level="ug" data-stream="medical"
+            data-search="MBBS 10+2 with Physics, Chemistry and Biology, and a qualifying NEET-UG score. Age and minimum-marks rules are set by the National Medical Commission and the admitting authority. NEET UG Clinical practice PG specialisation Public health Medical research">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem">
+              <h2 style="font-size:1.5rem">MBBS</h2>
+              <span class="small muted nowrap">5.5 years</span>
+            </div>
+            <p class="small muted">Medical and health sciences</p>
+            <p class="muted">Admission is driven almost entirely by your NEET rank and category. We help you read the counselling options honestly, including when the realistic answer is a different course.</p>
+            <dl class="detail-rows">
+              <div><dt>Eligibility</dt><dd>10+2 with Physics, Chemistry and Biology, and a qualifying NEET-UG score. Age and minimum-marks rules are set by the National Medical Commission and the admitting authority.</dd></div>
+              <div><dt>Entrance exams</dt><dd>NEET UG</dd></div>
+              <div><dt>Leads to</dt><dd>Clinical practice, PG specialisation, Public health, Medical research</dd></div>
+            </dl>
+            <p><a class="link-arrow" href="colleges.html?stream=medical">Colleges offering this</a></p>
+          </li><li id="bds" class="card" data-filter-item
+            data-level="ug" data-stream="medical"
+            data-search="BDS 10+2 with Physics, Chemistry and Biology, and a qualifying NEET-UG score. NEET UG Dental practice MDS specialisation Hospital dentistry">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem">
+              <h2 style="font-size:1.5rem">BDS</h2>
+              <span class="small muted nowrap">5 years</span>
+            </div>
+            <p class="small muted">Medical and health sciences</p>
+            <p class="muted">Dental admissions run through the same NEET counselling as MBBS, with a different cut-off profile and a shorter course.</p>
+            <dl class="detail-rows">
+              <div><dt>Eligibility</dt><dd>10+2 with Physics, Chemistry and Biology, and a qualifying NEET-UG score.</dd></div>
+              <div><dt>Entrance exams</dt><dd>NEET UG</dd></div>
+              <div><dt>Leads to</dt><dd>Dental practice, MDS specialisation, Hospital dentistry</dd></div>
+            </dl>
+            <p><a class="link-arrow" href="colleges.html?stream=medical">Colleges offering this</a></p>
+          </li><li id="mba" class="card" data-filter-item
+            data-level="pg" data-stream="management"
+            data-search="MBA and PGDM A recognised bachelor's degree, usually with a minimum aggregate set by the institution, plus a valid entrance score. CAT MAT CMAT KMAT PGCET Consulting Marketing Finance Operations Human resources">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem">
+              <h2 style="font-size:1.5rem">MBA and PGDM</h2>
+              <span class="small muted nowrap">2 years</span>
+            </div>
+            <p class="small muted">Management and MBA</p>
+            <p class="muted">Five different entrance tests feed into Karnataka's MBA seats. Which one you sit changes which institutions are open to you, so the test decision comes first.</p>
+            <dl class="detail-rows">
+              <div><dt>Eligibility</dt><dd>A recognised bachelor's degree, usually with a minimum aggregate set by the institution, plus a valid entrance score.</dd></div>
+              <div><dt>Entrance exams</dt><dd>CAT, MAT, CMAT, KMAT, PGCET</dd></div>
+              <div><dt>Leads to</dt><dd>Consulting, Marketing, Finance, Operations, Human resources</dd></div>
+            </dl>
+            <p><a class="link-arrow" href="colleges.html?stream=management">Colleges offering this</a></p>
+          </li><li id="bba" class="card" data-filter-item
+            data-level="ug" data-stream="management"
+            data-search="BBA 10+2 in any stream. Subject requirements vary by university. University entrance Merit Business operations Sales and marketing MBA pathway Family business">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem">
+              <h2 style="font-size:1.5rem">BBA</h2>
+              <span class="small muted nowrap">3 years</span>
+            </div>
+            <p class="small muted">Management and MBA</p>
+            <p class="muted">An undergraduate management degree, mostly admitted on board marks or a university's own test rather than a state entrance exam.</p>
+            <dl class="detail-rows">
+              <div><dt>Eligibility</dt><dd>10+2 in any stream. Subject requirements vary by university.</dd></div>
+              <div><dt>Entrance exams</dt><dd>University entrance, Merit</dd></div>
+              <div><dt>Leads to</dt><dd>Business operations, Sales and marketing, MBA pathway, Family business</dd></div>
+            </dl>
+            <p><a class="link-arrow" href="colleges.html?stream=management">Colleges offering this</a></p>
+          </li><li id="bca" class="card" data-filter-item
+            data-level="ug" data-stream="computer-applications"
+            data-search="BCA 10+2, usually with Mathematics or Computer Science. Rules vary by university. University entrance Merit Software development IT support MCA pathway Data analysis">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem">
+              <h2 style="font-size:1.5rem">BCA</h2>
+              <span class="small muted nowrap">3 years</span>
+            </div>
+            <p class="small muted">Computer applications and IT</p>
+            <p class="muted">A computing degree without the engineering entrance exam. Worth a serious look if you want software work and your KCET rank is not where you hoped.</p>
+            <dl class="detail-rows">
+              <div><dt>Eligibility</dt><dd>10+2, usually with Mathematics or Computer Science. Rules vary by university.</dd></div>
+              <div><dt>Entrance exams</dt><dd>University entrance, Merit</dd></div>
+              <div><dt>Leads to</dt><dd>Software development, IT support, MCA pathway, Data analysis</dd></div>
+            </dl>
+            <p><a class="link-arrow" href="colleges.html?stream=computer-applications">Colleges offering this</a></p>
+          </li><li id="bcom-mcom" class="card" data-filter-item
+            data-level="ug" data-stream="commerce"
+            data-search="B.Com and M.Com 10+2 for B.Com; a relevant bachelor's degree for M.Com. Merit University entrance Accounting Audit Banking CA and CS pathways Finance">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem">
+              <h2 style="font-size:1.5rem">B.Com and M.Com</h2>
+              <span class="small muted nowrap">3 years</span>
+            </div>
+            <p class="small muted">Commerce and finance</p>
+            <p class="muted">Admitted on board marks at most institutions. The course choice usually matters less than the professional exam you pair it with.</p>
+            <dl class="detail-rows">
+              <div><dt>Eligibility</dt><dd>10+2 for B.Com; a relevant bachelor's degree for M.Com.</dd></div>
+              <div><dt>Entrance exams</dt><dd>Merit, University entrance</dd></div>
+              <div><dt>Leads to</dt><dd>Accounting, Audit, Banking, CA and CS pathways, Finance</dd></div>
+            </dl>
+            <p><a class="link-arrow" href="colleges.html?stream=commerce">Colleges offering this</a></p>
+          </li><li id="ba-bsc-ma-msc" class="card" data-filter-item
+            data-level="ug" data-stream="science"
+            data-search="BA, B.Sc, MA and M.Sc 10+2 for undergraduate entry, with subject combinations set by the programme. A relevant bachelor's degree for postgraduate entry. Merit CUET UG University entrance Research Teaching Laboratory and analytical work Civil services pathway">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem">
+              <h2 style="font-size:1.5rem">BA, B.Sc, MA and M.Sc</h2>
+              <span class="small muted nowrap">3 years</span>
+            </div>
+            <p class="small muted">Science and biotechnology</p>
+            <p class="muted">Degree programmes across arts and science. CUET now matters for some universities and not others, which is the first thing to check.</p>
+            <dl class="detail-rows">
+              <div><dt>Eligibility</dt><dd>10+2 for undergraduate entry, with subject combinations set by the programme. A relevant bachelor's degree for postgraduate entry.</dd></div>
+              <div><dt>Entrance exams</dt><dd>Merit, CUET UG, University entrance</dd></div>
+              <div><dt>Leads to</dt><dd>Research, Teaching, Laboratory and analytical work, Civil services pathway</dd></div>
+            </dl>
+            <p><a class="link-arrow" href="colleges.html?stream=science">Colleges offering this</a></p>
+          </li><li id="bsc-nursing-gnm" class="card" data-filter-item
+            data-level="ug" data-stream="pharmacy-nursing"
+            data-search="B.Sc Nursing and GNM 10+2 with Physics, Chemistry and Biology for B.Sc Nursing. GNM has its own academic criteria set by the state nursing council. State or university route Hospital nursing Community health Nursing education Overseas nursing">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem">
+              <h2 style="font-size:1.5rem">B.Sc Nursing and GNM</h2>
+              <span class="small muted nowrap">4 years</span>
+            </div>
+            <p class="small muted">Pharmacy and nursing</p>
+            <p class="muted">Steady demand and a clear employment path. Admission rules sit with the state nursing council rather than the engineering or medical authorities.</p>
+            <dl class="detail-rows">
+              <div><dt>Eligibility</dt><dd>10+2 with Physics, Chemistry and Biology for B.Sc Nursing. GNM has its own academic criteria set by the state nursing council.</dd></div>
+              <div><dt>Entrance exams</dt><dd>State or university route</dd></div>
+              <div><dt>Leads to</dt><dd>Hospital nursing, Community health, Nursing education, Overseas nursing</dd></div>
+            </dl>
+            <p><a class="link-arrow" href="colleges.html?stream=pharmacy-nursing">Colleges offering this</a></p>
+          </li><li id="bpharm-dpharm" class="card" data-filter-item
+            data-level="ug" data-stream="pharmacy-nursing"
+            data-search="B.Pharm and D.Pharm 10+2 with Physics and Chemistry, plus Biology or Mathematics. KCET State or university route Pharmaceutical industry Clinical research Retail and hospital pharmacy Regulatory affairs">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem">
+              <h2 style="font-size:1.5rem">B.Pharm and D.Pharm</h2>
+              <span class="small muted nowrap">4 years</span>
+            </div>
+            <p class="small muted">Pharmacy and nursing</p>
+            <p class="muted">Four-year B.Pharm or the shorter D.Pharm diploma. Both are regulated by the Pharmacy Council of India, which sets the approved institution list.</p>
+            <dl class="detail-rows">
+              <div><dt>Eligibility</dt><dd>10+2 with Physics and Chemistry, plus Biology or Mathematics.</dd></div>
+              <div><dt>Entrance exams</dt><dd>KCET, State or university route</dd></div>
+              <div><dt>Leads to</dt><dd>Pharmaceutical industry, Clinical research, Retail and hospital pharmacy, Regulatory affairs</dd></div>
+            </dl>
+            <p><a class="link-arrow" href="colleges.html?stream=pharmacy-nursing">Colleges offering this</a></p>
+          </li><li id="allied-health-bpt-bot" class="card" data-filter-item
+            data-level="ug" data-stream="pharmacy-nursing"
+            data-search="BPT, BOT and allied health 10+2 with science subjects. Requirements are course-specific and set by the university or health sciences authority. University or merit route Physiotherapy practice Occupational therapy Rehabilitation Sports and hospital teams">
+            <div style="display:flex;align-items:baseline;justify-content:space-between;gap:1rem">
+              <h2 style="font-size:1.5rem">BPT, BOT and allied health</h2>
+              <span class="small muted nowrap">4 years</span>
+            </div>
+            <p class="small muted">Pharmacy and nursing</p>
+            <p class="muted">Physiotherapy, occupational therapy and the other allied health programmes. Often the right answer for a student set on healthcare whose NEET rank will not reach MBBS.</p>
+            <dl class="detail-rows">
+              <div><dt>Eligibility</dt><dd>10+2 with science subjects. Requirements are course-specific and set by the university or health sciences authority.</dd></div>
+              <div><dt>Entrance exams</dt><dd>University or merit route</dd></div>
+              <div><dt>Leads to</dt><dd>Physiotherapy practice, Occupational therapy, Rehabilitation, Sports and hospital teams</dd></div>
+            </dl>
+            <p><a class="link-arrow" href="colleges.html?stream=pharmacy-nursing">Colleges offering this</a></p>
+          </li>
+        </ul>
+        <p class="needs-info"><span class="needs-info__label">Awaiting client detail</span>Check the eligibility wording on each card against what you tell families. These are written from the general rules, and a few courses differ by state or by university.</p>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <div class="cta-band__inner">
+          <div>
+            <h2 style="max-width:26ch">Torn between two courses?</h2>
+            <p class="lede measure" style="margin-top:1.25rem">A counselling session exists exactly for this. Bring the marks and we will work through it.</p>
+          </div>
+          <div class="cta-band__actions">
+            <a class="btn btn--invert" href="enquiry.html">Talk to a counsellor</a>
+            <a class="btn btn--outline" href="tel:+919030975889">Call +91 90309 75889</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img class="footer-brand__word" src="assets/brand/wordmark-white.svg" alt="Edu Consultancy" width="43" height="28">
+          <p class="measure-tight">Your partner in education and career success</p>
+
+          <h3 class="micro" style="margin-top:2rem">Office</h3>
+          <address class="footer-address">3rd Floor, No. 1295 &amp; 1296, 16th B Main<br>Opposite Pre Cure Dental Hospital, near Chikka Bommasandra<br>Yelahanka Satellite Town, Yelahanka New Town<br>Bengaluru, Karnataka 560064</address>
+
+          <h3 class="micro" style="margin-top:1.75rem">Helplines</h3>
+          <ul style="list-style:none;padding:0;display:grid;gap:0.375rem">
+            <li><a href="tel:+919030975889">+91 90309 75889</a> <span class="small">&middot; Admissions helpline</span></li><li><a href="tel:+917795972335">+91 77959 72335</a> <span class="small">&middot; Additional line</span></li>
+          </ul>
+
+          <h3 class="micro" style="margin-top:1.75rem">Email</h3>
+          <p><a href="mailto:info@educonsultancy.co.in">info@educonsultancy.co.in</a></p>
+
+          <h3 class="micro" style="margin-top:1.75rem">Follow</h3>
+          <ul class="cluster" style="list-style:none;padding:0">
+            <li><span class="footer-disabled">Instagram</span></li><li><span class="footer-disabled">Facebook</span></li><li><span class="footer-disabled">YouTube</span></li><li><span class="footer-disabled">LinkedIn</span></li>
+          </ul>
+          <p class="needs-info"><span class="needs-info__label">Awaiting client detail</span>Social profile links, or tell us which ones to drop.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3 class="micro">Find a place</h3>
+          <ul><li><a href="colleges.html">Colleges</a></li><li><a href="courses.html">Courses</a></li><li><a href="exams.html">Entrance exams</a></li><li><a href="calendar.html">Admission year</a></li><li><a href="fee-structure.html">Fees and funding</a></li><li><a href="partners.html">Partner with us</a></li><li><a href="guides.html">Guides</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="micro">The firm</h3>
+          <ul><li><a href="about.html">About us</a></li><li><a href="services.html">Our services</a></li><li><a href="faq.html">Questions</a></li><li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="micro">By stream</h3>
+          <ul><li><a href="colleges.html?stream=engineering">Engineering and technology</a></li><li><a href="colleges.html?stream=medical">Medical and health sciences</a></li><li><a href="colleges.html?stream=management">Management and MBA</a></li><li><a href="colleges.html?stream=commerce">Commerce and finance</a></li><li><a href="colleges.html?stream=science">Science and biotechnology</a></li><li><a href="colleges.html?stream=computer-applications">Computer applications and IT</a></li><li><a href="colleges.html?stream=pharmacy-nursing">Pharmacy and nursing</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="micro">By course</h3>
+          <ul><li><a href="courses.html#be-btech-engineering">BE and B.Tech</a></li><li><a href="courses.html#mbbs">MBBS</a></li><li><a href="courses.html#bds">BDS</a></li><li><a href="courses.html#mba">MBA and PGDM</a></li><li><a href="courses.html#bba">BBA</a></li><li><a href="courses.html#bca">BCA</a></li><li><a href="courses.html#bcom-mcom">B.Com and M.Com</a></li></ul>
+        </div>
+        <div class="footer-col footer-col--wide">
+          <h3 class="micro">Guides</h3>
+          <ul><li><a href="guides/which-entrance-exams-you-need.html">KCET, COMEDK, JEE Main: which ones do you actually need to sit?</a></li><li><a href="guides/how-karnataka-engineering-admission-works.html">How Karnataka engineering admission works, round by round</a></li><li><a href="guides/what-a-degree-really-costs.html">What a degree really costs, beyond the tuition fee</a></li><li><a href="guides/education-loans-what-the-bank-asks-for.html">Education loans: what the bank will actually ask for</a></li><li><a href="guides/if-your-neet-rank-will-not-reach-mbbs.html">If your NEET rank will not reach MBBS</a></li><li><a href="guides/scholarship-portals-worth-your-time.html">Scholarship portals worth your time</a></li></ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="micro">Policies</h3>
+          <ul><li><a href="legal/privacy.html">Privacy notice</a></li><li><a href="legal/terms.html">Terms of use</a></li><li><a href="legal/cookies.html">Cookies</a></li><li><a href="legal/refunds.html">Refund policy</a></li><li><a href="legal/grievance.html">Complaints and grievances</a></li><li><a href="legal/methodology.html">How we list institutions</a></li><li><a href="legal/disclosures.html">Disclosures</a></li></ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="measure">Admission decisions are made by institutions, not by us. Fees, seat
+          availability and dates on this site are indicative and change without notice; the
+          institution&rsquo;s own published schedule prevails.</p>
+      </div>
+      <div class="needs-info"><span class="needs-info__label">Awaiting client detail</span>Still needed before launch:<ul><li>Legal approval of the disclaimer above, and confirmation of whether institutions pay referral commission (if so it must be disclosed here).</li><li>The GST or registration number that has to appear in an Indian website footer.</li></ul></div>
+      <div class="footer-bottom" style="border:0;margin-top:1rem;padding-top:0">
+        <p>&copy; <span data-year>2026</span> EDU Consultancy. All rights reserved.</p>
+        <ul class="footer-legal">
+          <li><a href="legal/privacy.html">Privacy notice</a></li><li><a href="legal/terms.html">Terms of use</a></li><li><a href="legal/cookies.html">Cookies</a></li><li><a href="legal/refunds.html">Refund policy</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
