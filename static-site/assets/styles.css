@@ -72,23 +72,37 @@
 /* 2. Tokens --------------------------------------------------------------- */
 
 :root {
-  /* Ink and paper */
-  --ink: #000000;
-  --graphite: #1c1c1c;        /* hover / pressed on black surfaces */
-  --body: #1a1a1a;            /* body copy */
-  --muted: #474747;           /* secondary copy */
-  --faint: #666666;           /* the lightest text used anywhere */
+  /* Ink and paper.
+     The dark is a deep ink blue, not black: it carries the header, the
+     footer, the hero and every inverted band. Change --ink and the whole
+     site's structure changes colour with it. */
+  --ink: #0a2c52;             /* deep ink blue: dark surfaces, headings */
+  --graphite: #14416f;        /* one step lighter: hover, nested panels */
+  --body: #16293d;            /* body copy */
+  --muted: #4a6076;           /* secondary copy */
+  --faint: #5f7489;           /* the lightest text used anywhere */
   --paper: #ffffff;
-  --shell: #f4f4f4;           /* tinted panel */
-  --rule: #d8d8d8;            /* visible divider */
-  --hairline: #ececec;        /* grid gap colour */
+  --shell: #eef4fa;           /* cool panel wash */
+  --rule: #c4d7e8;            /* visible divider */
+  --hairline: #deeaf4;        /* grid gap colour */
 
-  /* The single accent: live / confirmed state */
-  --signal: #0f5436;
-  --signal-soft: #7fd7ac;
-  --signal-wash: #eaf5ef;
-  --alert: #a8001c;
-  --flag: #7a5200;
+  /* Interactive: links, active filters, anything you can click into */
+  --link: #0b5ca8;
+  --link-wash: #e2eefa;
+
+  /* Live / confirmed state */
+  --signal: #0d6b48;
+  --signal-soft: #79d2ac;
+  --signal-wash: #e6f5ee;
+
+  /* Warm counterweight: step numbers, the rule under the header, notes.
+     --accent is too light for small text; use --flag for warm wording. */
+  --accent: #c96a08;
+  --accent-soft: #f2a93b;
+  --accent-wash: #fff3e0;
+
+  --alert: #a4001b;
+  --flag: #8a5200;
 
   /* Type */
   --display: "Big Shoulders", "Arial Narrow", Arial, sans-serif;
@@ -185,12 +199,23 @@ hr {
 }
 
 :focus-visible {
-  outline: 2px solid var(--signal);
+  outline: 2px solid var(--link);
   outline-offset: 2px;
 }
 
+/* The ring needs to be visible on the dark bands too */
+.site-header :focus-visible,
+.site-footer :focus-visible,
+.hero :focus-visible,
+.page-header :focus-visible,
+.section--ink :focus-visible,
+.cta-band :focus-visible,
+.filters :focus-visible {
+  outline-color: #fff;
+}
+
 ::selection {
-  background: var(--ink);
+  background: var(--link);
   color: var(--paper);
 }
 
@@ -308,10 +333,49 @@ hr {
   color: var(--muted);
 }
 
-.section--ink .lede { color: rgba(255, 255, 255, 0.85); }
-
 .muted { color: var(--muted); }
 .faint { color: var(--faint); }
+
+/* .lede, .muted and .faint are defined for light surfaces. Inside any of
+   the dark bands they have to be re-stated, or they drop to grey-on-navy
+   and become unreadable. */
+.hero .lede,
+.hero .muted,
+.hero .faint,
+.page-header .lede,
+.page-header .muted,
+.page-header .faint,
+.section--ink .lede,
+.section--ink .muted,
+.section--ink .faint,
+.cta-band .lede,
+.cta-band .muted,
+.cta-band .faint,
+.filters .lede,
+.filters .muted,
+.filters .faint,
+.site-footer .muted,
+.site-footer .faint {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ...but a light panel can sit inside a dark band (the admissions board in
+   the hero, a card in an ink section). Inside one, the light-surface
+   colours apply again, or the text goes white on white. */
+.board .lede,
+.board .muted,
+.card .lede,
+.card .muted,
+.helpline .lede,
+.helpline .muted,
+.hairgrid > * .lede,
+.hairgrid > * .muted { color: var(--muted); }
+
+.board .faint,
+.card .faint,
+.helpline .faint,
+.hairgrid > * .faint { color: var(--faint); }
+
 .small { font-size: 0.9375rem; }
 .tnum { font-variant-numeric: tabular-nums; }
 .nowrap { white-space: nowrap; }
@@ -321,6 +385,17 @@ hr {
 .prose ul + p,
 .prose p + h3,
 .prose ul + h3 { margin-top: 1.25rem; }
+
+/* Links inside running copy carry the interactive blue, so they are
+   findable without reading every line */
+.prose a,
+.accordion__body a,
+.rowlist__value a,
+.needs-info a,
+.board__action a {
+  color: var(--link);
+  text-decoration-color: currentColor;
+}
 
 .prose h3 { margin-top: 2.25rem; }
 .prose h3:first-child { margin-top: 0; }
@@ -395,11 +470,21 @@ hr {
   letter-spacing: 0.08em;
   font-size: 0.9375rem;
   text-decoration: none;
-  border-bottom: 1px solid var(--ink);
+  color: var(--link);
+  border-bottom: 1px solid var(--link);
   padding-bottom: 2px;
 }
 
 .link-arrow:hover { border-bottom-width: 2px; }
+
+/* On the dark bands the same link reverts to white */
+.hero .link-arrow,
+.page-header .link-arrow,
+.section--ink .link-arrow,
+.cta-band .link-arrow {
+  color: #fff;
+  border-bottom-color: #fff;
+}
 
 /* 7. Header and navigation ------------------------------------------------ */
 
@@ -409,6 +494,9 @@ hr {
   z-index: 50;
   background: var(--ink);
   color: #fff;
+  /* A warm rule along the base, so the sticky header stays separate from
+     the hero behind it. Inset, so it costs no layout height. */
+  box-shadow: inset 0 -3px 0 var(--accent-soft);
 }
 
 .site-header a { text-decoration: none; }
@@ -560,7 +648,7 @@ hr {
 .hero {
   position: relative;
   overflow: hidden;
-  background: var(--ink);
+  background: linear-gradient(165deg, var(--ink) 0%, var(--graphite) 100%);
   color: rgba(255, 255, 255, 0.9);
   padding-block: 5rem 4.5rem;
 }
@@ -692,7 +780,10 @@ hr {
   transition: background-color 0.15s;
 }
 
-.card--link:hover { background: var(--shell); }
+.card--link:hover {
+  background: var(--link-wash);
+  box-shadow: inset 0 3px 0 var(--link);
+}
 
 /* An empty state: nothing here yet, on purpose */
 .card--dashed { border-style: dashed; }
@@ -730,8 +821,8 @@ hr {
   text-transform: uppercase;
   letter-spacing: 0.07em;
   padding: 0.125rem 0.5rem;
-  background: var(--shell);
-  color: var(--body);
+  background: var(--link-wash);
+  color: var(--ink);
 }
 
 .tag--signal {
@@ -774,7 +865,7 @@ hr {
   font-size: 1.75rem;
   font-weight: 600;
   line-height: 1;
-  color: var(--faint);
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -807,7 +898,7 @@ hr {
   font-size: 3rem;
   font-weight: 600;
   line-height: 1;
-  color: var(--ink);
+  color: var(--link);
   font-variant-numeric: tabular-nums;
 }
 
@@ -818,7 +909,7 @@ hr {
   font-size: 2.5rem;
   font-weight: 600;
   line-height: 1;
-  color: var(--ink);
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -844,11 +935,11 @@ hr {
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: var(--faint);
+  color: var(--link);
   border-bottom-color: var(--ink);
 }
 
-.datatable tbody tr:hover { background: var(--shell); }
+.datatable tbody tr:hover { background: var(--link-wash); }
 
 .table-scroll {
   overflow-x: auto;
@@ -942,8 +1033,8 @@ hr {
   width: 0.75rem;
   height: 0.75rem;
   margin-top: 0.4rem;
-  border-right: 2px solid var(--ink);
-  border-bottom: 2px solid var(--ink);
+  border-right: 2px solid var(--link);
+  border-bottom: 2px solid var(--link);
   transform: rotate(45deg);
   transition: transform 0.15s;
 }
@@ -953,7 +1044,7 @@ hr {
   margin-top: 0.65rem;
 }
 
-.accordion summary:hover { color: var(--muted); }
+.accordion summary:hover { color: var(--link); }
 
 .accordion__body {
   padding-bottom: 1.5rem;
@@ -967,7 +1058,7 @@ hr {
   display: grid;
   gap: 1.25rem;
   padding: 1.5rem;
-  background: var(--ink);
+  background: var(--graphite);
   color: rgba(255, 255, 255, 0.9);
 }
 
@@ -1007,7 +1098,7 @@ hr {
 
 .chip[aria-pressed="true"] {
   background: #fff;
-  color: var(--ink);
+  color: var(--link);
   border-color: #fff;
   font-weight: 600;
 }
@@ -1123,7 +1214,7 @@ hr {
 /* 15. Contact, helpline, CTA band ------------------------------------------ */
 
 .helpline {
-  background: var(--shell);
+  background: var(--link-wash);
   border-block: 1px solid var(--rule);
   padding-block: 2rem;
 }
@@ -1153,7 +1244,7 @@ hr {
   font-size: 1.75rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  color: var(--ink);
+  color: var(--link);
   text-decoration: none;
   font-variant-numeric: tabular-nums;
 }
@@ -1220,7 +1311,7 @@ hr {
 .jumplist a:hover,
 .jumplist a:focus-visible {
   background: var(--paper);
-  color: var(--ink);
+  color: var(--link);
 }
 
 /* 404 page */
@@ -1262,7 +1353,7 @@ hr {
 }
 
 .site-footer h3 {
-  color: rgba(255, 255, 255, 0.7);
+  color: #9fc4e8;
   margin-bottom: 1rem;
 }
 
@@ -1330,9 +1421,9 @@ hr {
 /* .needs-info { display: none !important; } */
 
 .needs-info {
-  border: 1px dashed var(--flag);
-  background: #fffaf0;
-  color: #5a3d00;
+  border: 1px dashed var(--accent-soft);
+  background: var(--accent-wash);
+  color: var(--flag);
   padding: 1rem 1.25rem;
   font-size: 0.9375rem;
 }
