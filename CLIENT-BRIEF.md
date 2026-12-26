@@ -6,9 +6,9 @@ labour registration, the MSME certificate and the brand identity notes.
 The earlier version of this file had 76 open items. Most are now answered. What
 follows is only what is still outstanding, in the order it blocks work.
 
-Everything lands in `src/content/`. Open items are marked `TODO(client)` in the
+Everything lands in `nextjs-site/src/content/`. Open items are marked `TODO(client)` in the
 code and show as a dashed amber note on the page itself — 27 of them, down from
-94. Run `NEXT_PUBLIC_SHOW_TODOS=false npm run dev` to hide them for a demo.
+94. Run `npm run dev` from `nextjs-site/` with `NEXT_PUBLIC_SHOW_TODOS=false` to hide them for a demo.
 
 ---
 
@@ -168,5 +168,5 @@ A prospective sub-consultant will ask all five of these on the first call, and
     quoted from your own profile; confirm it is how you want it said.
 40. **GA4 property ID**, if you want analytics. Adding it changes the cookie
     notice and the site will then need a consent banner.
-41. **Flip the search-engine block.** `src/app/robots.ts` and the layout
+41. **Flip the search-engine block.** `nextjs-site/src/app/robots.ts` and the layout
     metadata both block indexing today. They flip once content is signed off.
