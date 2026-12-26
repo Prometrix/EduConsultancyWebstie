@@ -767,9 +767,10 @@ hr {
 .hairgrid-4 > .fill-row { grid-column: span 4; }
 
 .card {
+  --card-pad: 1.75rem;
   border: 1px solid var(--rule);
   background: var(--paper);
-  padding: 1.75rem;
+  padding: var(--card-pad);
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
@@ -787,6 +788,88 @@ hr {
 
 /* An empty state: nothing here yet, on purpose */
 .card--dashed { border-style: dashed; }
+
+/* College imagery.
+   A 16:9 block at the head of each college card and a band at the top of
+   each college page. Where a freely licensed photograph of the campus
+   exists it is used; where none does the slot falls back to a monogram
+   tile, so the grid stays even instead of showing a hole. Drop a file named
+   <slug>-600.jpg and <slug>-1400.jpg into assets/colleges/ and swap the
+   tile for an <img> to add one later. */
+.card__figure {
+  display: block;
+  margin: calc(var(--card-pad) * -1) calc(var(--card-pad) * -1) 0.25rem;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--ink);
+}
+
+.card__figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__figure--tile,
+.campus--tile {
+  display: grid;
+  align-content: center;
+  gap: 0.25rem;
+  background:
+    radial-gradient(120% 150% at 82% 10%, rgba(255, 255, 255, 0.08), transparent 62%),
+    linear-gradient(158deg, var(--ink) 0%, var(--graphite) 100%);
+}
+
+.card__figure--tile { padding-inline: var(--card-pad); }
+
+.figure-mono {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 2.25rem;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: #fff;
+}
+
+.figure-place {
+  font-family: var(--display);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* The band at the top of a college page */
+.campus-band { padding-top: 2.5rem; }
+
+.campus { margin: 0; }
+
+.campus img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.campus--tile {
+  aspect-ratio: 48 / 7;
+  padding-inline: 2rem;
+}
+
+.campus figcaption {
+  margin-top: 0.625rem;
+  color: var(--faint);
+}
+
+.campus figcaption a { color: var(--link); }
+
+@media (max-width: 720px) {
+  .campus--tile { aspect-ratio: 16 / 7; }
+  .campus-band { padding-top: 1.75rem; }
+}
 
 .card__eyebrow { color: var(--faint); }
 
@@ -1504,6 +1587,7 @@ hr {
   .hairgrid > *,
   .card,
   .filters { padding: 1.25rem; }
+  .card { --card-pad: 1.25rem; }
   .btn { width: 100%; }
   .hero__actions .btn,
   .cta-band__actions .btn,
