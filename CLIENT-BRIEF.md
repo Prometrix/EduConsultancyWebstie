@@ -1,6 +1,6 @@
 # What we still need from Edu Consultancy
 
-**Updated 22 December 2026**, after reading the corporate profile, the Karnataka
+**Updated 28 December 2026**, after reading the corporate profile, the Karnataka
 labour registration, the MSME certificate and the brand identity notes.
 
 The earlier version of this file had 76 open items. Most are now answered. What
@@ -19,6 +19,7 @@ code and show as a dashed amber note on the page itself — 27 of them, down fro
 | Corporate Profile 2027 | Brand name, tagline, promise, description, vision, mission, values, the four headline stats, the three verticals, the revenue model, the seven services, the five service commitments, the five-point admission policy, the 24 Bengaluru institutions, course categories, the ten entrance exams, the six-period admission calendar, the five loan banks, the three scholarship portals, website and email |
 | Labour registration (Form 'C') | Legal entity, proprietor name, registration number `24/YH-/S/0115/2025`, nature of business, validity to 31 Dec 2029, door numbers, registered email, three employees, registered 7 July 2025 |
 | Your message | Both phone numbers, the office landmark and locality |
+| Your message, 28 Dec | The four headline figures (10,000+ counselled, 5,000+ admissions, 1,000+ channel partners), the typefaces (Manrope for headings, buttons and navigation; Inter for body), and the operating regions: Hindupur dropped, Tamil Nadu, Hyderabad, Maharashtra and Kerala added |
 | Brand identity notes | Positioning, the sub-consultant network, target audience, operating markets |
 
 ---
@@ -41,11 +42,16 @@ code and show as a dashed amber note on the page itself — 27 of them, down fro
 7. **Refund terms.** For chargeable services: refundable or not, within what
    window, and what happens if no admission results. Families read this page
    more carefully than any other.
-8. **Where enquiries should be delivered.** The form validates and returns a
-   reference number, and then the lead stops. Pick one: an email inbox, a CRM
-   (tell us which), a Google Sheet, or WhatsApp Business. **Do not run any paid
-   traffic at the forms until this is wired up — the leads are not being
-   stored.**
+8. **Where enquiries should be delivered.** The homepage now carries a real
+   enquiry form. As built it writes the answers into a WhatsApp message to
+   +91 90309 75889, which the visitor reads and sends themselves — so nothing
+   is stored on our side and nothing is emailed. Pick where you actually want
+   leads to land: an email inbox, a CRM (tell us which), a Google Sheet, or
+   WhatsApp Business. Any of them is one attribute change in the form. **Until
+   you pick, every lead exists only in whoever's WhatsApp the visitor sent it
+   to — do not run paid traffic at it.** Related: confirm which of the two
+   numbers is the WhatsApp one (item 15); the form currently assumes the
+   first.
 9. **Domain confirmation.** The profile says `www.educonsultancy.co.in`. Do you
    own it, and is it the launch domain? The sitemap, canonical URLs and the
    email sending domain all depend on it.
@@ -80,9 +86,14 @@ code and show as a dashed amber note on the page itself — 27 of them, down fro
 15. **Which of the two numbers is on WhatsApp?** WhatsApp links only render for
     numbers you confirm. Right now neither is confirmed, so no link renders.
 16. **Google Maps link** to the office door, for `/contact`.
-17. **Full Hindupur address and phone**, and whether it is a walk-in office or
-    an operating base. The profile names it as a second location; the site
-    currently says only "we also work out of Hindupur".
+17. **Tamil Nadu, Hyderabad, Maharashtra and Kerala — presence or placement?**
+    Hindupur has been removed from the site as you asked, and these four added.
+    The site now reads "we work with students and partner consultants across
+    Karnataka, Tamil Nadu, Maharashtra, Kerala and Hyderabad", which is a claim
+    about reach, not about premises — Bengaluru is described as the only office.
+    If you have people on the ground in any of them, say which, and that page
+    can say so properly. If instead these are places you *place students into*,
+    the wording needs to change, because as written it says the opposite.
 18. **Careers inbox** — separate address, or keep using the main enquiries one?
 
 ## 4. Brand assets

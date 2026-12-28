@@ -26,44 +26,44 @@
 /* 1. Fonts ---------------------------------------------------------------- */
 
 @font-face {
-  font-family: "Big Shoulders";
+  font-family: "Manrope";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 800;
   font-display: swap;
-  src: url("fonts/big-shoulders-latin.woff2") format("woff2");
+  src: url("fonts/manrope-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: "Big Shoulders";
+  font-family: "Manrope";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 800;
   font-display: swap;
-  src: url("fonts/big-shoulders-latin-ext.woff2") format("woff2");
+  src: url("fonts/manrope-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
     U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
     U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: "IBM Plex Sans";
+  font-family: "Inter";
   font-style: normal;
-  font-weight: 400 600;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("fonts/ibm-plex-sans-latin.woff2") format("woff2");
+  src: url("fonts/inter-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
     U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: "IBM Plex Sans";
+  font-family: "Inter";
   font-style: normal;
-  font-weight: 400 600;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("fonts/ibm-plex-sans-latin-ext.woff2") format("woff2");
+  src: url("fonts/inter-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
     U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
     U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
@@ -105,8 +105,12 @@
   --flag: #8a5200;
 
   /* Type */
-  --display: "Big Shoulders", "Arial Narrow", Arial, sans-serif;
-  --sans: "IBM Plex Sans", ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
+  /* Manrope carries every heading, button and nav item; Inter carries
+     running text. Both are variable, so a weight is free. */
+  --display: "Manrope", ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
+  --sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Arial, sans-serif;
+  --display-weight: 700;     /* Manrope Bold: headings */
+  --ui-weight: 600;          /* Manrope SemiBold: buttons and navigation */
 
   /* Measurements */
   --container: 80rem;
@@ -146,25 +150,26 @@ h4 {
   margin: 0;
   font-family: var(--display);
   color: var(--ink);
-  font-weight: 600;
-  line-height: 1.05;
+  font-weight: var(--display-weight);
+  line-height: 1.12;
 }
 
+/* Manrope is a normal-width face, so headings are set in sentence case and
+   given negative tracking. The uppercase treatment that was here belonged to
+   the condensed face this replaced: at 3.5rem it ran twice the width. */
 h1,
 h2 {
-  text-transform: uppercase;
-  letter-spacing: 0.005em;
+  letter-spacing: -0.021em;
 }
 
 h3,
 h4 {
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
+  letter-spacing: -0.012em;
+  line-height: 1.25;
 }
 
-h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
-h2 { font-size: clamp(1.75rem, 4vw, 2.5rem); }
+h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); }
+h2 { font-size: clamp(1.625rem, 3.2vw, 2.25rem); }
 h3 { font-size: 1.25rem; }
 h4 { font-size: 1.0625rem; }
 
@@ -311,16 +316,16 @@ hr {
 
 .micro {
   font-family: var(--display);
-  font-weight: 500;
+  font-weight: var(--ui-weight);
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.085em;
   font-size: 0.8125rem;
   line-height: 1.5;
 }
 
 .micro-tight {
   font-family: var(--display);
-  font-weight: 500;
+  font-weight: var(--ui-weight);
   text-transform: uppercase;
   letter-spacing: 0.07em;
   font-size: 0.8125rem;
@@ -415,10 +420,9 @@ hr {
   gap: 0.5rem;
   padding: 0.75rem 1.25rem;
   font-family: var(--display);
-  font-size: 1.0625rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 1rem;
+  font-weight: var(--ui-weight);
+  letter-spacing: 0.01em;
   text-decoration: none;
   border: 0;
   cursor: pointer;
@@ -465,9 +469,9 @@ hr {
 
 .link-arrow {
   font-family: var(--display);
-  font-weight: 500;
+  font-weight: var(--ui-weight);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
   font-size: 0.9375rem;
   text-decoration: none;
   color: var(--link);
@@ -529,9 +533,8 @@ hr {
 .nav__link {
   font-family: var(--display);
   font-size: 0.9375rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.045em;
+  font-weight: var(--ui-weight);
+  letter-spacing: 0.005em;
   white-space: nowrap;
   color: rgba(255, 255, 255, 0.85);
   padding-block: 0.5rem;
@@ -592,7 +595,7 @@ hr {
 .header-phone {
   font-family: var(--display);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: var(--ui-weight);
   letter-spacing: 0.04em;
   white-space: nowrap;
   color: rgba(255, 255, 255, 0.9);
@@ -607,9 +610,8 @@ hr {
   color: #fff;
   font-family: var(--display);
   font-size: 0.9375rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-weight: var(--ui-weight);
+  letter-spacing: 0.01em;
   padding: 0.5rem 0.875rem;
   cursor: pointer;
 }
@@ -627,9 +629,8 @@ hr {
   padding: 0.625rem 0;
   font-family: var(--display);
   font-size: 1.125rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.045em;
+  font-weight: var(--ui-weight);
+  letter-spacing: 0.005em;
   color: rgba(255, 255, 255, 0.9);
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
@@ -688,17 +689,17 @@ hr {
   margin-top: 3rem;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 2.5rem;
+  column-gap: 2rem;
   row-gap: 1.75rem;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   padding-top: 2rem;
-  max-width: 28rem;
+  max-width: 31rem;
 }
 
 .hero__stats dt {
   font-family: var(--display);
   font-size: 2.25rem;
-  font-weight: 600;
+  font-weight: var(--display-weight);
   line-height: 1;
   color: #fff;
   font-variant-numeric: tabular-nums;
@@ -708,6 +709,8 @@ hr {
   margin: 0.375rem 0 0;
   color: rgba(255, 255, 255, 0.8);
 }
+
+.hero__stats + .needs-info { margin-top: 2rem; }
 
 /* Page header (interior pages) */
 
@@ -825,7 +828,7 @@ hr {
 
 .figure-mono {
   font-family: var(--display);
-  font-weight: 500;
+  font-weight: var(--display-weight);
   font-size: 2.25rem;
   line-height: 1;
   letter-spacing: 0.05em;
@@ -835,7 +838,7 @@ hr {
 .figure-place {
   font-family: var(--display);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: var(--ui-weight);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.75);
@@ -876,7 +879,7 @@ hr {
 .card__title {
   font-family: var(--display);
   font-size: 1.375rem;
-  font-weight: 500;
+  font-weight: var(--display-weight);
   letter-spacing: 0.01em;
   line-height: 1.2;
   color: var(--ink);
@@ -900,7 +903,7 @@ hr {
 .tag {
   font-family: var(--display);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: var(--ui-weight);
   text-transform: uppercase;
   letter-spacing: 0.07em;
   padding: 0.125rem 0.5rem;
@@ -942,11 +945,16 @@ hr {
 
 .numbered > li:last-child { border-bottom: 1px solid var(--rule); }
 
+/* Everything after the counter stacks in the second column. Without this a
+   step with two paragraphs pushes the second one into the 3.5rem number
+   column, where it wraps a word per line. */
+.numbered > li > * { grid-column: 2; }
+
 .numbered > li::before {
   content: counter(step, decimal-leading-zero);
   font-family: var(--display);
   font-size: 1.75rem;
-  font-weight: 600;
+  font-weight: var(--display-weight);
   line-height: 1;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -979,7 +987,7 @@ hr {
 .stat__figure {
   font-family: var(--display);
   font-size: 3rem;
-  font-weight: 600;
+  font-weight: var(--display-weight);
   line-height: 1;
   color: var(--link);
   font-variant-numeric: tabular-nums;
@@ -990,7 +998,7 @@ hr {
   display: block;
   font-family: var(--display);
   font-size: 2.5rem;
-  font-weight: 600;
+  font-weight: var(--display-weight);
   line-height: 1;
   color: var(--accent);
   font-variant-numeric: tabular-nums;
@@ -1015,9 +1023,9 @@ hr {
 .datatable thead th {
   font-family: var(--display);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: var(--ui-weight);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.085em;
   color: var(--link);
   border-bottom-color: var(--ink);
 }
@@ -1076,9 +1084,9 @@ hr {
 .detail-rows dt {
   font-family: var(--display);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: var(--ui-weight);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.085em;
   color: var(--faint);
 }
 
@@ -1102,7 +1110,7 @@ hr {
   list-style: none;
   font-family: var(--display);
   font-size: 1.1875rem;
-  font-weight: 500;
+  font-weight: var(--display-weight);
   letter-spacing: 0.01em;
   line-height: 1.3;
   color: var(--ink);
@@ -1163,7 +1171,7 @@ hr {
 .chip {
   font-family: var(--display);
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: var(--ui-weight);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   padding: 0.375rem 0.75rem;
@@ -1215,11 +1223,76 @@ hr {
 .field > span {
   font-family: var(--display);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: var(--ui-weight);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.085em;
   color: var(--muted);
 }
+
+/* The home-page enquiry form.
+   Two columns of short fields on a desktop, one on a phone. The form has no
+   server behind it: site.js reads the fields and composes a WhatsApp message,
+   so the page stays a static file. Give the form a data-endpoint attribute to
+   POST the answers as JSON somewhere instead. */
+.enquiry { margin-top: 1.5rem; }
+
+.enquiry__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.enquiry a { color: var(--link); }
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+  color: var(--muted);
+}
+
+.consent input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0.125rem 0 0;
+  accent-color: var(--link);
+}
+
+.enquiry__submit {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+/* Empty until site.js writes to it, so it takes no space on a clean form. */
+.form-status:empty { display: none; }
+
+.form-status {
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9375rem;
+  background: var(--signal-wash);
+  color: var(--signal);
+  border-left: 3px solid var(--signal);
+}
+
+.form-status[data-state="error"] {
+  background: #fdeaed;
+  color: var(--alert);
+  border-left-color: var(--alert);
+}
+
+.enquiry__alt {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.enquiry__alt a { color: var(--link); }
 
 /* 14. Admissions board / calendar ------------------------------------------ */
 
@@ -1244,7 +1317,7 @@ hr {
 .board__range {
   font-family: var(--display);
   font-size: 1rem;
-  font-weight: 500;
+  font-weight: var(--ui-weight);
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--muted);
@@ -1254,7 +1327,7 @@ hr {
   display: none;
   font-family: var(--display);
   font-size: 0.8125rem;
-  font-weight: 500;
+  font-weight: var(--ui-weight);
   text-transform: uppercase;
   letter-spacing: 0.07em;
   background: var(--signal);
@@ -1268,7 +1341,7 @@ hr {
 .board__title {
   font-family: var(--display);
   font-size: 1.25rem;
-  font-weight: 500;
+  font-weight: var(--display-weight);
   letter-spacing: 0.01em;
   color: var(--ink);
 }
@@ -1286,7 +1359,7 @@ hr {
 
 .board__action strong {
   font-family: var(--display);
-  font-weight: 500;
+  font-weight: var(--ui-weight);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.8125rem;
@@ -1325,7 +1398,7 @@ hr {
 .contact-line__number {
   font-family: var(--display);
   font-size: 1.75rem;
-  font-weight: 600;
+  font-weight: var(--display-weight);
   letter-spacing: 0.01em;
   color: var(--link);
   text-decoration: none;
@@ -1401,7 +1474,7 @@ hr {
 .error-code {
   font-family: var(--display);
   font-size: 8rem;
-  font-weight: 700;
+  font-weight: var(--display-weight);
   line-height: 1;
   color: rgba(255, 255, 255, 0.3);
 }
@@ -1514,9 +1587,9 @@ hr {
 .needs-info__label {
   font-family: var(--display);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: var(--ui-weight);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.085em;
   color: var(--flag);
   display: block;
   margin-bottom: 0.25rem;
@@ -1563,6 +1636,7 @@ hr {
 
 @media (max-width: 720px) {
   :root { --gutter: 1.25rem; }
+  .enquiry__grid { grid-template-columns: minmax(0, 1fr); }
   .section { padding-block: 3.5rem; }
   .grid-2,
   .grid-4,

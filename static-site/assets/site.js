@@ -209,6 +209,100 @@
     });
   }
 
+  /* Home-page enquiry form -------------------------------------------------
+     There is no server behind this site, so the form composes a WhatsApp
+     message to the number in data-whatsapp and hands it to the visitor to
+     send. They see exactly what goes out, which is also why nothing is sent
+     silently on their behalf.
+
+     To send enquiries somewhere real instead, put the endpoint on the form:
+       <form data-enquiry-form data-endpoint="https://...">
+     The answers are then POSTed to it as JSON and the WhatsApp step is
+     skipped. Anything that accepts a JSON POST works -- a form service, a
+     spreadsheet webhook, a CRM. */
+
+  var enquiry = document.querySelector("[data-enquiry-form]");
+  if (enquiry) {
+    var status = enquiry.querySelector("[data-enquiry-status]");
+
+    var say = function (message, state) {
+      if (!status) return;
+      status.textContent = message;
+      if (state) status.setAttribute("data-state", state);
+      else status.removeAttribute("data-state");
+    };
+
+    var labelOf = function (field) {
+      var span = field.closest(".field") && field.closest(".field").querySelector("span");
+      return span ? span.textContent.trim() : field.name;
+    };
+
+    enquiry.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      /* Validate here rather than leaving it to the browser, so the message
+         names the field that is missing. */
+      var missing = null;
+      enquiry.querySelectorAll("[required]").forEach(function (field) {
+        if (missing) return;
+        var empty = field.type === "checkbox" ? !field.checked : !field.value.trim();
+        if (empty) missing = field;
+      });
+      if (missing) {
+        say(missing.type === "checkbox"
+          ? "Please tick the box so we may contact you about this enquiry."
+          : "Please fill in " + labelOf(missing).toLowerCase() + ".", "error");
+        missing.focus();
+        return;
+      }
+
+      var phone = enquiry.phone.value.replace(/\D/g, "");
+      if (phone.length < 10) {
+        say("That phone number looks short. Please check it.", "error");
+        enquiry.phone.focus();
+        return;
+      }
+
+      var answers = {};
+      enquiry.querySelectorAll("input, select, textarea").forEach(function (field) {
+        if (field.type === "checkbox") answers[field.name] = field.checked;
+        else if (field.value.trim()) answers[field.name] = field.value.trim();
+      });
+
+      var endpoint = enquiry.getAttribute("data-endpoint");
+      if (endpoint) {
+        say("Sending\u2026");
+        fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(answers)
+        }).then(function (response) {
+          if (!response.ok) throw new Error(response.status);
+          enquiry.reset();
+          say("Thank you. A counsellor will come back to you on the number you gave us.");
+        }).catch(function () {
+          say("That did not go through. Please call +91 90309 75889 instead.", "error");
+        });
+        return;
+      }
+
+      /* No endpoint: write the message out and open WhatsApp. */
+      var lines = ["Admission enquiry from the website", ""];
+      enquiry.querySelectorAll("input, select, textarea").forEach(function (field) {
+        if (field.type === "checkbox" || !field.value.trim()) return;
+        lines.push(labelOf(field) + ": " + field.value.trim());
+      });
+
+      var number = enquiry.getAttribute("data-whatsapp");
+      window.open(
+        "https://wa.me/" + number + "?text=" + encodeURIComponent(lines.join("\n")),
+        "_blank",
+        "noopener"
+      );
+      say("WhatsApp is open with your details. Press send there and we have it.");
+    });
+  }
+
   /* 5. "Happening now" marker ---------------------------------------------- */
   /* Runs in the visitor's browser, so the pages themselves stay static and
      cacheable. data-months holds 1-12 month numbers. */
